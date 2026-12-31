@@ -63,6 +63,8 @@ node scripts/build-preview.mjs    # makes assets/preview.html again
 
 ## Licences and credits
 
+This skill is under the MIT licence, see `LICENSE`. These parts come from others and keep their own licence:
+
 - Fonts: SIL Open Font License, with a licence file in each font folder.
 - Drawings (`draw:…`): made for this skill.
 - three.js and the animated icons: MIT, licences in `assets/starter/vendor/`.
