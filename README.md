@@ -20,6 +20,12 @@ macOS or Linux:
 mkdir -p ~/.claude/skills && unzip -o cudev-uxui-website.zip -d ~/.claude/skills
 ```
 
+From GitHub:
+
+```bash
+git clone https://github.com/infooudomchhon-gif/Skill-Website-UXUI.git ~/.claude/skills/cudev-uxui-website
+```
+
 Or by hand: unzip, and put the whole `cudev-uxui-website` folder in the skills folder of your agent:
 
 | Agent | Folder |
