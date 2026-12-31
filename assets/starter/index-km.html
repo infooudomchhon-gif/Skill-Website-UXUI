@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="km">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sample POS · ប្រព័ន្ធលក់សម្រាប់ភោជនីយដ្ឋាននៅកម្ពុជា</title>
+    <meta name="description" content="កម្មង់នៅតុ ផ្ញើទៅផ្ទះបាយ ហើយគិតលុយជាដុល្លារ ឬរៀល។ បុគ្គលិកគ្រប់គ្នាឃើញតុដូចគ្នា ភ្លាមៗ។">
+    <meta name="theme-color" content="#1C1B19">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2410C'/%3E%3C/svg%3E">
+        <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script>
+        // Set before first paint so capable browsers can show the 3D room's loading state immediately.
+        document.documentElement.classList.add('menu'); // on a phone the links fold behind a button
+        try {
+            const drawing = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+            if (drawing && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('will-3d');
+            drawing?.getExtension('WEBGL_lose_context')?.loseContext();
+        } catch {}
+    </script>
+    <script defer src="js/site.js" onerror="document.documentElement.classList.remove('will-3d', 'menu')"></script>
+</head>
+<body>
+<noscript><style>.bar.clear { background: #1c1b19; }</style></noscript>
+<header class="bar clear" data-bar>
+    <div class="top wrap">
+        <a class="brand" href="index-km.html" aria-label="Sample POS"><span>S</span>
+<b>Sample POS</b>
+</a>
+        <a class="call" href="contact-km.html">ទាក់ទងយើង</a>        <button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="ម៉ឺនុយ"><i></i></button>
+        <nav id="menu" aria-label="Sample POS">
+            <i class="mark" aria-hidden="true"></i>
+                <a href="#demo">សាកមើល</a>
+                <a href="#how">របៀបដំណើរការ</a>
+                <a href="#features">មុខងារ</a>
+                <a href="about-km.html">អំពីយើង</a>
+                <a class="go" href="contact-km.html">ទាក់ទងយើង</a>
+                </nav>
+        <div class="langs" role="group" aria-label="ភាសា">
+            <button type="button" lang="km" data-set-lang="km" aria-pressed="true">ខ្មែរ</button>
+            <button type="button" lang="en" data-set-lang="en" aria-pressed="false">English</button>
+        </div>
+    </div>
+</header>
+<main id="main">
+<section class="hero" data-scroll data-hero>
+    <img src="img/hero.webp" srcset="img/hero-small.webp 960w, img/hero.webp 1920w" sizes="100vw" width="1920" height="1273" alt="" fetchpriority="high">
+    <div class="wrap">
+        <div class="pitch">
+            <h1>គ្រប់តុ ពីភ្ញៀវចូល ដល់គិតលុយ</h1>
+            <p>កម្មង់នៅតុ ផ្ញើទៅផ្ទះបាយ ហើយគិតលុយជាដុល្លារ ឬរៀល។ បុគ្គលិកគ្រប់គ្នាឃើញតុដូចគ្នា ភ្លាមៗ។</p>
+            <div class="actions">
+                <a class="button" href="#demo">សាកលើតុមួយ</a>
+                <a class="button quiet" href="#how">មើលរបៀបដំណើរការ</a>
+            </div>
+        </div>
+        <div class="scene" aria-hidden="true">
+            <div class="rig">
+                <div class="tablet">
+                <img class="on" src="img/floor-km.webp" width="1280" height="800" alt=""><img src="img/order-km.webp" width="1280" height="800" alt=""><img src="img/kitchen-km.webp" width="1280" height="800" alt=""><img src="img/bill-km.webp" width="1280" height="800" alt="">                </div>
+                <div class="handset"><img src="img/phone-waiter-km.webp" width="546" height="1064" alt=""></div>
+                <div class="notes">
+                <p class="on" data-state="free">តុ 7 ទំនេរវិញហើយ</p><p data-state="seated">តុ 5 មានភ្ញៀវអង្គុយ</p><p data-state="kitchen">កម្មង់តុ 5 ទៅដល់ផ្ទះបាយហើយ</p><p data-state="bill">តុ 3 បង់ $33.00 · 135,300 ៛</p>                </div>
+            </div>
+        </div>
+        <div class="route" role="group" aria-label="តុមួយ តាំងពីដើមដល់ចប់">
+            <button type="button" data-state="free" aria-pressed="true">ទំនេរ</button><button type="button" data-state="seated" aria-pressed="false">មានភ្ញៀវ</button><button type="button" data-state="kitchen" aria-pressed="false">នៅផ្ទះបាយ</button><button type="button" data-state="bill" aria-pressed="false">គិតលុយ</button>        </div>
+    </div>
+</section>
+<section class="demo" id="demo" data-demo data-words="{&quot;free&quot;:&quot;ទំនេរ&quot;,&quot;seated&quot;:&quot;មានភ្ញៀវ&quot;,&quot;kitchen&quot;:&quot;នៅផ្ទះបាយ&quot;,&quot;bill&quot;:&quot;គិតលុយ&quot;}" data-said="{&quot;free&quot;:&quot;តុ :table ទំនេរវិញហើយ&quot;,&quot;seated&quot;:&quot;តុ :table មានភ្ញៀវអង្គុយ&quot;,&quot;kitchen&quot;:&quot;កម្មង់តុ :table ទៅដល់ផ្ទះបាយហើយ&quot;,&quot;bill&quot;:&quot;តុ :table សុំគិតលុយ&quot;,&quot;paid&quot;:&quot;តុ :table បង់ :usd · :khr&quot;}" data-rate="4100">
+    <div class="wrap">
+        <div class="demo-words">
+            <h2>សាកមើល៖ ចុចលើតុ</h2>
+            <p>ចុចម្តង តុប្តូរមួយជំហាន។ ភ្ញៀវអង្គុយ កម្មង់ទៅផ្ទះបាយ គិតលុយ រួចតុទំនេរវិញ។</p>
+            <ul class="states">
+                <li data-state="free"><b data-count="free">4</b>ទំនេរ</li>
+                <li data-state="seated"><b data-count="seated">2</b>មានភ្ញៀវ</li>
+                <li data-state="kitchen"><b data-count="kitchen">2</b>នៅផ្ទះបាយ</li>
+                <li data-state="bill"><b data-count="bill">1</b>គិតលុយ</li>
+                </ul>
+            <p class="takings"><span>លុយទទួលបានក្នុងការសាកនេះ</span><b data-usd>$0.00</b><small data-khr>0 ៛</small></p>
+            <p class="said" data-line>ចុចលើតុ ដើម្បីបម្រើ</p>
+        </div>
+        <div class="stage">
+            <div class="room"  role="group" aria-label="ប្លង់តុសាកល្បង"  data-module="./site-3d.js" data-three="../vendor/three/three.js" data-models="models/floor.glb">
+    <p class="room-loading" role="status">កំពុងផ្ទុកប្លង់តុ 3D…</p>
+<div class="tables">
+            <button  type="button"  class="table round" data-table="1" data-state="seated" style="left:7em;top:10em;width:13em;height:13em">
+            <i style="left:114%;top:50%"></i><i style="left:-14%;top:50%"></i>            <span><b><span class="hidden">តុ </span>1</b><small data-word>មានភ្ញៀវ</small></span>
+        </button>
+            <button  type="button"  class="table square" data-table="2" data-state="free" style="left:31em;top:9em;width:15em;height:15em">
+            <i style="left:25%;top:-13%"></i><i style="left:25%;top:113%"></i><i style="left:75%;top:-13%"></i><i style="left:75%;top:113%"></i>            <span><b><span class="hidden">តុ </span>2</b><small data-word>ទំនេរ</small></span>
+        </button>
+            <button  type="button"  class="table long" data-table="3" data-state="kitchen" style="left:60em;top:10em;width:30em;height:14em">
+            <i style="left:16.7%;top:-13%"></i><i style="left:16.7%;top:113%"></i><i style="left:50%;top:-13%"></i><i style="left:50%;top:113%"></i><i style="left:83.3%;top:-13%"></i><i style="left:83.3%;top:113%"></i>            <span><b><span class="hidden">តុ </span>3</b><small data-word>នៅផ្ទះបាយ</small></span>
+        </button>
+            <button  type="button"  class="table long" data-table="4" data-state="bill" style="left:8em;top:42em;width:29em;height:14em">
+            <i style="left:16.7%;top:-13%"></i><i style="left:16.7%;top:113%"></i><i style="left:50%;top:-13%"></i><i style="left:50%;top:113%"></i><i style="left:83.3%;top:-13%"></i><i style="left:83.3%;top:113%"></i>            <span><b><span class="hidden">តុ </span>4</b><small data-word>គិតលុយ</small></span>
+        </button>
+            <button  type="button"  class="table round" data-table="5" data-state="seated" style="left:50em;top:38em;width:18em;height:18em">
+            <i style="left:114%;top:50%"></i><i style="left:50%;top:114%"></i><i style="left:-14%;top:50%"></i><i style="left:50%;top:-14%"></i>            <span><b><span class="hidden">តុ </span>5</b><small data-word>មានភ្ញៀវ</small></span>
+        </button>
+            <button  type="button"  class="table square" data-table="6" data-state="free" style="left:77em;top:41em;width:14em;height:14em">
+            <i style="left:25%;top:-13%"></i><i style="left:25%;top:113%"></i><i style="left:75%;top:-13%"></i><i style="left:75%;top:113%"></i>            <span><b><span class="hidden">តុ </span>6</b><small data-word>ទំនេរ</small></span>
+        </button>
+            <button  type="button"  class="table square" data-table="7" data-state="free" style="left:18em;top:71em;width:14em;height:14em">
+            <i style="left:25%;top:-13%"></i><i style="left:25%;top:113%"></i><i style="left:75%;top:-13%"></i><i style="left:75%;top:113%"></i>            <span><b><span class="hidden">តុ </span>7</b><small data-word>ទំនេរ</small></span>
+        </button>
+            <button  type="button"  class="table round" data-table="8" data-state="kitchen" style="left:45em;top:70em;width:17em;height:17em">
+            <i style="left:114%;top:50%"></i><i style="left:50%;top:114%"></i><i style="left:-14%;top:50%"></i><i style="left:50%;top:-14%"></i>            <span><b><span class="hidden">តុ </span>8</b><small data-word>នៅផ្ទះបាយ</small></span>
+        </button>
+            <button  type="button"  class="table round" data-table="9" data-state="free" style="left:76em;top:73em;width:13em;height:13em">
+            <i style="left:114%;top:50%"></i><i style="left:-14%;top:50%"></i>            <span><b><span class="hidden">តុ </span>9</b><small data-word>ទំនេរ</small></span>
+        </button>
+    </div></div>
+            <p class="turn">អូសទៅឆ្វេងឬស្ដាំ ដើម្បីបង្វិលហាង</p>
+        </div>
+    </div>
+</section>
+<section class="how wrap" id="how">
+    <h2>តុមួយ តាំងពីដើមដល់ចប់</h2>
+    <div class="steps" data-scroll>
+                <details name="step" data-state="free"  open>
+                <summary>មើលឃើញតុទាំងអស់</summary>
+                <p>ពណ៌ប្រាប់ថាតុណាទំនេរ មានភ្ញៀវ បានកក់ ឬរង់ចាំគិតលុយ។ ចុចលើតុ ដើម្បីដាក់ភ្ញៀវ ប្តូរតុ ឬបញ្ចូលតុពីរ។</p>
+                <img src="img/floor-km.webp" width="1280" height="800" loading="lazy" alt="អេក្រង់៖ មើលឃើញតុទាំងអស់">
+            </details>
+                <details name="step" data-state="seated">
+                <summary>កម្មង់នៅតុតែម្តង</summary>
+                <p>រើសម្ហូបតាមប្រភេទ ដាក់ចំណាំដូចជា «កុំដាក់ម្ទេស» រួចផ្ញើ។ ប្រើបានលើទូរស័ព្ទ ថេប្លេត ឬកុំព្យូទ័រ។</p>
+                <img src="img/order-km.webp" width="1280" height="800" loading="lazy" alt="អេក្រង់៖ កម្មង់នៅតុតែម្តង">
+            </details>
+                <details name="step" data-state="kitchen">
+                <summary>ផ្ទះបាយឃើញភ្លាម</summary>
+                <p>កម្មង់មកតាមលំដាប់ ជាមួយរយៈពេលរង់ចាំ។ ពេលម្ហូបរួច អ្នករត់តុដឹងភ្លាម។</p>
+                <img src="img/kitchen-km.webp" width="1280" height="800" loading="lazy" alt="អេក្រង់៖ ផ្ទះបាយឃើញភ្លាម">
+            </details>
+                <details name="step" data-state="bill">
+                <summary>គិតលុយជាដុល្លារ ឬរៀល</summary>
+                <p>តម្លៃសរុបបង្ហាញទាំងពីរ។ វាយចំនួនលុយដែលភ្ញៀវឱ្យ ប្រព័ន្ធគណនាលុយអាប់ រួចព្រីនវិក្កយបត្រ។</p>
+                <img src="img/bill-km.webp" width="1280" height="800" loading="lazy" alt="អេក្រង់៖ គិតលុយជាដុល្លារ ឬរៀល">
+            </details>
+                <details name="step" data-state="done">
+                <summary>ដឹងថាថ្ងៃនេះលក់បានប៉ុន្មាន</summary>
+                <p>ការលក់ ម្ហូបលក់ដាច់ ម្ហូបដែលបានលុប និងការរាប់លុយគ្រប់វេន ត្រៀមរួចសម្រាប់ម្ចាស់ហាង។</p>
+                <img src="img/reports.webp" width="1280" height="800" loading="lazy" alt="អេក្រង់៖ ដឹងថាថ្ងៃនេះលក់បានប៉ុន្មាន">
+            </details>
+            </div>
+</section>
+<section class="local wrap" id="features">
+    <h2>ធ្វើឡើងសម្រាប់ភោជនីយដ្ឋានខ្មែរ</h2>
+    <div class="tiles">
+                <article class="tile money">
+                <div class="about"><svg class="glyph" data-glyph viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="50" d="M12 3.04v17.92M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="50;0"/></path></svg><div><h3>លុយពីរប្រភេទ តម្លៃសរុបតែមួយ</h3><p>អ្នកកំណត់អត្រាប្តូរប្រាក់ខ្លួនឯង។ លុយរៀលបង្គត់ទៅខ្ទង់ ១០០។</p></div></div>
+                <figure class="receipt" aria-label="វិក្កយបត្រគំរូ">
+                <b class="shop">Sample POS</b>
+                <p>តុ 5 · ភ្ញៀវ 4 នាក់</p>
+                <table>
+                <tr><td>2 × Beef Lok Lak</td><td>$13.00</td></tr>
+                <tr><td>1 × Fish Amok</td><td>$7.50</td></tr>
+                <tr><td>4 × Fresh coconut</td><td>$8.00</td></tr>
+                <tr class="sum"><th scope="row">សរុប</th><td>$28.50</td></tr>
+                <tr class="riel"><td></td><td>116,900 KHR</td></tr>
+                <tr><td>ប្រាក់ទទួល</td><td>$30.00</td></tr>
+                <tr><td>ប្រាក់អាប់</td><td>6,200 KHR</td></tr>
+                </table>
+                <p>សូមអរគុណ ជួបគ្នាម្តងទៀត</p>
+                </figure>
+                </article>
+                <article class="tile language">
+                <div class="about"><svg class="glyph" data-glyph viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="49.36" d="M17.5 10.9V3.86a1.76 1.76 0 0 0-1.76-1.76H3.86a1.76 1.76 0 0 0-1.76 1.76V17.5L5.4 14.2H12"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="49.36;0"/></path><g opacity=".5"><path stroke-dasharray="28.96" d="M15.74 13.1h4.62a1.54 1.54 0 0 1 1.54 1.54v6.71L20.25 19.7h-4.51a1.54 1.54 0 0 1-1.54-1.54v-3.52a1.54 1.54 0 0 1 1.54-1.54z"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="28.96;28.96;0"/></path></g></g></svg><div><h3>ខ្មែរ ឬអង់គ្លេស</h3><p>ឧបករណ៍នីមួយៗអាចបង្ហាញអេ⁠ក្រង់បុគ្គលិកជាភាសាណាក៏បាន។</p></div></div>
+                <div class="art words" aria-hidden="true"><span lang="km">កម្មង់</span><span lang="en">Order</span></div>
+                </article>
+                <article class="tile void">
+                <div class="about"><svg class="glyph" data-glyph viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="15.68" height="11.2" x="4.16" y="10.32" stroke-dasharray="50.3" rx="2.02"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="50.3;0"/></rect><g opacity=".5"><path stroke-dasharray="20.8" d="M7.52 10.32V6.96a4.48 4.48 0 0 1 8.96 0v3.36"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="20.8;20.8;0"/></path></g></g></svg><div><h3>លុបម្ហូបលួចលាក់មិនបាន</h3><p>ម្ហូបដែលផ្ញើហើយ ត្រូវមាន PIN របស់អ្នកគ្រប់គ្រងទើបលុបបាន ហើយនៅមានក្នុងរបាយការណ៍។</p></div></div>
+                <div class="art pin" aria-hidden="true"><s>1 × Fish Amok</s><span>PIN អ្នកគ្រប់គ្រង</span><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
+                </article>
+                <article class="tile telegram">
+                <div class="about"><svg class="glyph" data-glyph viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="18" d="M21 5l-2.5 15M21 5l-12 8.5"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.68s" values="18;0"/></path><path stroke-dasharray="24" d="M21 5l-19 7.5"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.68s" values="24;0"/></path><path stroke-dasharray="14" stroke-dashoffset="14" d="M18.5 20l-9.5 -6.5"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.68s" dur="0.51s" to="0"/></path><path stroke-dasharray="10" stroke-dashoffset="10" d="M2 12.5l7 1"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.68s" dur="0.51s" to="0"/></path><path stroke-dasharray="8" stroke-dashoffset="8" d="M12 16l-3 3M9 13.5l0 5.5"><animate fill="freeze" attributeName="stroke-dashoffset" begin="1.19s" dur="0.51s" to="0"/></path></g></svg><div><h3>សារតាម Telegram</h3><p>ទទួលសារពេលបើក ឬបិទវេន និងពេលភ្ញៀវបង់ប្រាក់។</p></div></div>
+                <div class="art chat" aria-hidden="true"><p><svg class="opened" data-glyph viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0" stroke="currentColor" stroke-dasharray="60" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12c0 -4.97 4.03 -9 9 -9c4.97 0 9 4.03 9 9c0 4.97 -4.03 9 -9 9c-4.97 0 -9 -4.03 -9 -9Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.02s" values="60;0"/><animate fill="freeze" attributeName="fill-opacity" begin="1.02s" dur="0.68s" to="1"/></path></svg>Shift #12 opened by Sokha</p><p><svg data-glyph viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="60" d="M3 12c0 -4.97 4.03 -9 9 -9c4.97 0 9 4.03 9 9c0 4.97 -4.03 9 -9 9c-4.97 0 -9 -4.03 -9 -9Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.02s" values="60;0"/></path><path stroke-dasharray="14" stroke-dashoffset="14" d="M8 12l3 3l5 -5"><animate fill="freeze" attributeName="stroke-dashoffset" begin="1.02s" dur="0.34s" to="0"/></path></g></svg>Table 5 paid $28.50 by cash</p></div>
+                </article>
+                <article class="tile tv">
+                <div class="about"><svg class="glyph" data-glyph viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18.82" height="13.44" x="2.59" y="3.04" stroke-dasharray="61.06" rx="2.02"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="61.06;0"/></rect><line x1="12" x2="12" y1="16.48" y2="20.96" stroke-dasharray="4.49"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="4.49;0"/></line><line x1="7.52" x2="16.48" y1="20.96" y2="20.96" stroke-dasharray="8.97"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="8.97;0"/></line><g opacity=".5"><line x1="12" x2="12" y1="14.24" y2="6.96" stroke-dasharray="7.28"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="7.28;7.28;0"/></line><path stroke-dasharray="7.92" d="M9.2 9.76L12 6.96L14.8 9.76"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="7.92;7.92;0"/></path></g></g></svg><div><h3>ទូរទស្សន៍សម្រាប់ផ្ទះបាយ ឬភ្ញៀវ</h3><p>បើកតំណតែមួយលើទូរទស្សន៍ដែលមានកម្មវិធីអ៊ីនធឺណិត វាប្តូរតាមជានិច្ច។</p></div></div>
+                <div class="art screen" aria-hidden="true"><small>រួចរាល់</small><b style="--i:0">3</b><b style="--i:1">8</b><b style="--i:2">5</b></div>
+                </article>
+                <article class="tile backup">
+                <div class="about"><svg class="glyph" data-glyph viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="31.59" d="M5 6c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5s-3.1 2.5-7 2.5S5 7.4 5 6z"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="31.59;0"/></path><path stroke-dasharray="19.9" d="M5 6v12c0 1.4 3.1 2.5 7 2.5"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="19.9;0"/></path><path stroke-dasharray="4.5" d="M19 6v4.5"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="4.5;0"/></path><path stroke-dasharray="7.9" d="M5 12c0 1.4 3.1 2.5 7 2.5"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="7.9;0"/></path><g opacity=".5"><circle cx="17.5" cy="17.5" r="3.75" stroke-dasharray="23.57"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="23.57;23.57;0"/></circle><line x1="17.5" x2="17.5" y1="17.5" y2="15.7" stroke-dasharray="1.81"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="1.81;1.81;0"/></line><line x1="17.5" x2="18.7" y1="17.5" y2="18.3" stroke-dasharray="1.45"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="1.45;1.45;0"/></line></g></g></svg><div><h3>ចម្លងទុករាល់ថ្ងៃ</h3><p>បើកមុខងារនេះ ទិន្នន័យរបស់អ្នកត្រូវចម្លងទុកជារៀងរាល់ថ្ងៃ។</p></div></div>
+                <div class="art days" aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i></div>
+                </article>
+            </div>
+</section>
+<section class="people" id="people">
+    <div class="wrap"><h2>ម្នាក់ៗឃើញតែការងាររបស់ខ្លួន</h2></div>
+    <ul class="phones" data-scroll tabindex="0" aria-label="ម្នាក់ៗឃើញតែការងាររបស់ខ្លួន">
+                <li style="--i:-2">
+                <div class="phone"><img src="img/phone-owner.webp" width="546" height="1064" loading="lazy" alt="អេក្រង់៖ ម្ចាស់ហាង"></div>
+                <h3>ម្ចាស់ហាង</h3><p>ការលក់ វេន និងបុគ្គលិក។ បើមានហាងច្រើន ចូលម្តងមើលបានទាំងអស់។</p>
+            </li>
+                <li style="--i:-1">
+                <div class="phone"><img src="img/phone-manager.webp" width="546" height="1064" loading="lazy" alt="អេក្រង់៖ អ្នកគ្រប់គ្រង"></div>
+                <h3>អ្នកគ្រប់គ្រង</h3><p>មុខម្ហូប តម្លៃ តុ និង PIN បុគ្គលិក។ អនុញ្ញាតការលុបម្ហូប។</p>
+            </li>
+                <li style="--i:0">
+                <div class="phone"><img src="img/phone-cashier-km.webp" width="546" height="1064" loading="lazy" alt="អេក្រង់៖ អ្នកគិតលុយ"></div>
+                <h3>អ្នកគិតលុយ</h3><p>បើកថតលុយ ទទួលប្រាក់ និងរាប់លុយពេលបិទវេន។</p>
+            </li>
+                <li style="--i:1">
+                <div class="phone"><img src="img/phone-waiter-km.webp" width="546" height="1064" loading="lazy" alt="អេក្រង់៖ អ្នករត់តុ"></div>
+                <h3>អ្នករត់តុ</h3><p>ដាក់ភ្ញៀវ ទទួលកម្មង់ និងលើកម្ហូបដែលរួច។</p>
+            </li>
+                <li style="--i:2">
+                <div class="phone"><img src="img/phone-kitchen-km.webp" width="546" height="1064" loading="lazy" alt="អេក្រង់៖ ផ្ទះបាយ"></div>
+                <h3>ផ្ទះបាយ</h3><p>ឃើញតែម្ហូបដែលត្រូវចម្អិនប៉ុណ្ណោះ។</p>
+            </li>
+            </ul>
+</section>
+<section class="start" id="start" data-scroll>
+    <img src="img/food.webp" srcset="img/food-small.webp 960w, img/food.webp 1920w" sizes="100vw" width="1920" height="1281" loading="lazy" alt="">
+    <div class="wrap">
+        <h2>ចាប់ផ្តើមជាមួយហាងរបស់អ្នក</h2>
+        <ol>
+                <li><h3>ទាក់ទងមកយើង</h3><p>ប្រាប់ឈ្មោះហាងរបស់អ្នក។</p></li>
+                <li><h3>យើងផ្ញើតំណផ្ទាល់ខ្លួន</h3><p>មានឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ ដែលអ្នកប្តូរដោយខ្លួនឯង។</p></li>
+                <li><h3>បញ្ចូលមុខម្ហូប និងតុ</h3><p>បន្ទាប់មកឱ្យ PIN ដល់បុគ្គលិកម្នាក់ៗ រួចបើកវេនដំបូង។</p></li>
+                </ol>
+        <div class="actions"><a class="button" href="contact-km.html">ទាក់ទងយើង</a><a class="button quiet" href="about-km.html">អំពីយើង</a></div>
+        <p class="member">ប្រើរួចហើយ? សូមបើកតំណផ្ទាល់ខ្លួនដែលយើងបានផ្ញើ។ ហាងនីមួយៗមានតំណផ្សេងគ្នា ដូច្នេះមិនបង្ហាញនៅទីនេះទេ។</p>
+    </div>
+</section>
+</main>
+<footer class="foot">
+    <div class="wrap">
+        <p class="brand"><span>S</span>
+<b>Sample POS</b>
+</p>
+        <p>ប្រព័ន្ធលក់សម្រាប់ភោជនីយដ្ឋាន</p>
+        <nav aria-label="ប្រព័ន្ធលក់សម្រាប់ភោជនីយដ្ឋាន">
+            <a href="index-km.html">ទំព័រដើម</a>
+            <a href="about-km.html">អំពីយើង</a>
+            <a href="contact-km.html">ទាក់ទងយើង</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

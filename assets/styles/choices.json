@@ -1,0 +1,27 @@
+{
+  "look": { "name": ["Look", "រូបរាង"], "values": { "bold": ["Bold", "ខ្លាំង"], "clean": ["Clean", "ស្អាត"] } },
+  "corner": { "name": ["Corners", "ជ្រុង"], "values": { "round": ["Round", "មូល"], "sharp": ["Sharp", "ស្រួច"] } },
+  "tone": { "name": ["Colour", "ពណ៌"], "values": { "clay": ["Clay", "ដីឥដ្ឋ"], "teal": ["Teal", "បៃតងខៀវ"], "leaf": ["Leaf", "ស្លឹក"], "plum": ["Plum", "ព្រូន"], "ocean": ["Ocean", "សមុទ្រ"] } },
+  "font": {
+    "name": ["Font", "ពុម្ពអក្សរ"],
+    "values": {
+      "sign": ["Shop sign", "ផ្លាកហាង"],
+      "modern": ["Modern", "ទំនើប"],
+      "elegant": ["Elegant", "ប្រណីត"],
+      "friendly": ["Friendly", "រួសរាយ"],
+      "heritage": ["Heritage", "បុរាណ"],
+      "story": ["Story", "រឿង"],
+      "poster": ["Poster", "ផ្ទាំងរូប"]
+    },
+    "families": {
+      "sign": ["Koulen", "Kantumruy Pro"],
+      "modern": ["Figtree", "Noto Sans Khmer"],
+      "elegant": ["Noto Serif Khmer", "Kantumruy Pro"],
+      "friendly": ["Rubik", "Dangrek", "Battambang"],
+      "heritage": ["Moul", "Battambang"],
+      "story": ["Noto Serif Khmer", "Battambang"],
+      "poster": ["Figtree", "Koulen", "Kantumruy Pro"]
+    }
+  },
+  "motion": { "name": ["Animation", "ចលនា"], "values": { "calm": ["Calm", "ស្ងប់"], "lively": ["Lively", "រស់រវើក"], "full": ["Full", "ពេញ"] } }
+}

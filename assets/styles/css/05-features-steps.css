@@ -1,0 +1,450 @@
+/* ---------- Features ---------- */
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+}
+.tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 26px;
+    min-height: 290px;
+    padding: 28px;
+    border-radius: var(--round);
+    overflow: hidden;
+    background: var(--t);
+    color: var(--tc, #fff);
+    transform: perspective(1000px) rotateX(calc(var(--lx, 0) * 6deg)) rotateY(calc(var(--ly, 0) * 8deg));
+    transition: transform 0.35s var(--ease);
+}
+.tile p {
+    margin-top: 6px;
+}
+.tile.tall {
+    grid-row: span 2;
+}
+.tile.wide {
+    grid-column: 1 / -1;
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+}
+[data-look="clean"] .tile {
+    background: var(--quiet);
+    color: var(--ink);
+}
+[data-look="clean"] .tile.tall {
+    background: var(--tint);
+}
+.bill {
+    align-self: center;
+    width: min(100%, 320px);
+    margin-bottom: -28px;
+    padding: 24px 22px 38px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 15px;
+    text-align: center;
+    rotate: -2deg;
+}
+[data-look="clean"] .bill {
+    rotate: none;
+}
+/* Nothing to list: a photo fills the tall tile. */
+.tile.tall .shot {
+    position: relative;
+    flex: 1;
+    min-height: 220px;
+    margin: 0 -28px -28px;
+    border-radius: 0;
+}
+.tile.tall .shot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.bill b {
+    font: var(--hw) 22px/1.6 var(--head);
+}
+.bill dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px 12px;
+    margin-top: 14px;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+}
+.bill .sum {
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed #a8a29e;
+    font-size: 20px;
+    font-weight: 700;
+}
+.bill .kh {
+    grid-column: 1 / -1;
+    text-align: right;
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 18px;
+}
+.two {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0 18px;
+    font: var(--hw) min(54px, 5cqi)/1.5 var(--head);
+    color: var(--brand);
+}
+:is([data-font="modern"], [data-font="elegant"]) .two {
+    font-size: min(44px, 4cqi);
+}
+[data-font="heritage"] .two {
+    font-size: min(38px, 3.4cqi);
+}
+.two span + span {
+    color: var(--ink);
+}
+.chat {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    font-size: 15px;
+}
+.chat p {
+    margin: 0;
+    padding: 10px 15px;
+    border-radius: calc(15px * var(--corner)) calc(15px * var(--corner)) calc(15px * var(--corner)) 4px;
+    background: #fff;
+    color: var(--ink);
+}
+.chat p + p {
+    justify-self: end;
+    border-radius: calc(15px * var(--corner)) calc(15px * var(--corner)) 4px calc(15px * var(--corner));
+    background: var(--tint);
+}
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+.board b {
+    border-radius: calc(9px * var(--corner));
+    background: #fff;
+    color: var(--free);
+    text-align: center;
+    font: var(--hw) 32px/1.6 var(--head);
+}
+.board.long b {
+    padding: 8px 2px;
+    font-size: 19px;
+}
+.week {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-left: auto;
+}
+.week i {
+    width: 34px;
+    height: 44px;
+    border-radius: calc(8px * var(--corner));
+    background: var(--violet);
+}
+[data-look="clean"] .week i {
+    background: var(--brand);
+}
+.week .shut {
+    opacity: 0.25;
+}
+.pick {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 5cqi, 96px);
+    align-items: center;
+    margin-top: 44px;
+}
+.pick button {
+    display: block;
+    width: 100%;
+    padding: 18px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: none;
+    text-align: left;
+    color: var(--muted);
+    transition:
+        color 0.25s,
+        padding 0.35s var(--ease);
+}
+.pick li:last-child button {
+    border-bottom: 1px solid var(--line);
+}
+.pick .num {
+    display: block;
+    font-size: calc(var(--hs) * clamp(34px, 4cqi, 68px));
+}
+.pick button span + span {
+    display: block;
+}
+.pick [aria-pressed="true"] {
+    padding-left: 18px;
+    color: var(--brand);
+}
+.pick [aria-pressed="true"] span + span {
+    color: var(--ink);
+}
+.stack {
+    position: relative;
+    overflow: clip;
+    border-radius: var(--round);
+}
+.stack .shot {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    scale: 1.05;
+    transition:
+        opacity 0.5s,
+        scale 0.9s var(--ease);
+}
+.stack .on {
+    opacity: 1;
+    scale: 1;
+}
+.pick .stack {
+    aspect-ratio: 1;
+}
+.deck {
+    display: grid;
+    gap: 24px;
+    margin-top: 48px;
+}
+.card {
+    position: sticky;
+    top: calc(88px + var(--i) * 16px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: min(480px, 66svh);
+    border-radius: calc(var(--round) + 6px);
+    overflow: hidden;
+    background: var(--t);
+    color: var(--tc, #fff);
+    box-shadow: 0 -10px 30px rgb(0 0 0 / 0.12);
+}
+.card > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(24px, 3.4cqi, 56px);
+}
+.card h3 {
+    font: var(--hw) calc(var(--hs) * clamp(34px, 4cqi, 66px))/var(--hl) var(--head);
+    letter-spacing: var(--ht, 0);
+}
+.card p {
+    max-width: 26em;
+    font-size: clamp(17px, 1.3cqi, 20px);
+}
+.card img {
+    min-height: 220px;
+    position: absolute;
+    right: 0;
+    width: 50%;
+    height: 100%;
+}
+[data-look="clean"] .card {
+    background: var(--quiet);
+    color: var(--ink);
+    box-shadow:
+        0 0 0 1px var(--line),
+        0 -10px 30px rgb(20 40 34 / 0.07);
+}
+
+.counts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 32px;
+    margin-top: 48px;
+    text-align: center;
+}
+.counts li {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+.counts b {
+    display: block;
+    color: var(--brand);
+    font-size: calc(var(--hs) * clamp(64px, 9cqi, 150px));
+    font-variant-numeric: tabular-nums;
+}
+.counts p {
+    color: var(--muted);
+}
+
+/* ---------- Steps ---------- */
+.acc {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 5%;
+    align-items: center;
+    margin-top: 48px;
+}
+.acc details {
+    border-top: 1px solid var(--line);
+}
+.acc details:last-of-type {
+    border-bottom: 1px solid var(--line);
+}
+.acc summary,
+.faq summary {
+    padding-block: 17px;
+    font-size: 21px;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+.acc [open] summary {
+    color: var(--c);
+}
+.acc p {
+    padding-bottom: 20px;
+    color: var(--muted);
+}
+.acc .stack {
+    aspect-ratio: 1.6;
+}
+.acc .shot {
+    border: 10px solid var(--ink);
+    border-radius: calc(22px * var(--corner));
+}
+[data-look="clean"] .acc .shot {
+    border: 1px solid var(--line);
+    border-radius: calc(14px * var(--corner));
+}
+.tile .num {
+    font-size: 54px;
+}
+.tile .num.long {
+    font-size: 30px;
+    line-height: 1.25;
+}
+.line {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 32px;
+    margin-top: 64px;
+    padding-top: 44px;
+}
+.line::before,
+.line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 100%;
+    height: 4px;
+    border-radius: calc(4px * var(--corner));
+    background: var(--loud-line);
+}
+.line::after {
+    background: var(--pick);
+    transform-origin: 0 0;
+    scale: var(--grow, 1) 1;
+}
+.line li {
+    position: relative;
+}
+.line li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: -44px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--loud);
+    border: 5px solid var(--pick);
+}
+.line p {
+    margin-top: 6px;
+    color: var(--on-loud-2);
+}
+.line time {
+    color: var(--pick);
+    font: var(--hw) calc(var(--hs) * clamp(34px, 3.4cqi, 56px))/var(--hl) var(--head);
+}
+.walk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 6cqi, 110px);
+    margin-top: 40px;
+}
+.walk .stack {
+    position: sticky;
+    top: 100px;
+    height: min(620px, 100svh - 140px);
+}
+.walk li {
+    display: grid;
+    align-content: center;
+    min-height: 64svh;
+    opacity: 0.32;
+    transition: opacity 0.4s;
+}
+.walk li.now {
+    opacity: 1;
+}
+.walk .num {
+    color: var(--brand);
+    font-size: calc(var(--hs) * clamp(44px, 5cqi, 84px));
+}
+
+/* Steps 4: numbered cards. */
+.cards4 {
+    display: grid;
+    grid-template-columns: repeat(var(--n, 4), 1fr);
+    gap: 18px;
+    margin-top: 48px;
+    list-style: none;
+}
+@media (max-width: 1000px) {
+    .cards4 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width: 560px) {
+    .cards4 {
+        grid-template-columns: 1fr;
+        margin-top: 28px;
+    }
+}
+.cards4 li {
+    padding: 28px 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--round);
+}
+.cards4 b {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--brand);
+    font: var(--hw) calc(var(--hs) * 84px) / var(--hl) var(--head);
+}
+.cards4 p {
+    margin-top: 8px;
+    color: var(--muted);
+}
+.m:not([data-motion="calm"]) .cards4 li.seen b {
+    animation: popin 0.5s calc(var(--i, 0) * 90ms + 0.25s) var(--pop) backwards;
+}

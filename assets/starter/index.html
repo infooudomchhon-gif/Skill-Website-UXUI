@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sample POS · Point of sale for restaurants in Cambodia</title>
+    <meta name="description" content="Take the order at the table, send it to the kitchen, and settle the bill in dollars or riel. Everyone on the team sees the same floor, live.">
+    <meta name="theme-color" content="#1C1B19">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2410C'/%3E%3C/svg%3E">
+        <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script>
+        // Set before first paint so capable browsers can show the 3D room's loading state immediately.
+        document.documentElement.classList.add('menu'); // on a phone the links fold behind a button
+        try {
+            const drawing = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+            if (drawing && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('will-3d');
+            drawing?.getExtension('WEBGL_lose_context')?.loseContext();
+        } catch {}
+    </script>
+    <script defer src="js/site.js" onerror="document.documentElement.classList.remove('will-3d', 'menu')"></script>
+</head>
+<body>
+<noscript><style>.bar.clear { background: #1c1b19; }</style></noscript>
+<header class="bar clear" data-bar>
+    <div class="top wrap">
+        <a class="brand" href="index.html" aria-label="Sample POS"><span>S</span>
+<b>Sample POS</b>
+</a>
+        <a class="call" href="contact.html">Contact us</a>        <button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+        <nav id="menu" aria-label="Sample POS">
+            <i class="mark" aria-hidden="true"></i>
+                <a href="#demo">Try it</a>
+                <a href="#how">How it works</a>
+                <a href="#features">Features</a>
+                <a href="about.html">About us</a>
+                <a class="go" href="contact.html">Contact us</a>
+                </nav>
+        <div class="langs" role="group" aria-label="Language">
+            <button type="button" lang="km" data-set-lang="km" aria-pressed="false">ខ្មែរ</button>
+            <button type="button" lang="en" data-set-lang="en" aria-pressed="true">English</button>
+        </div>
+    </div>
+</header>
+<main id="main">
+<section class="hero" data-scroll data-hero>
+    <img src="img/hero.webp" srcset="img/hero-small.webp 960w, img/hero.webp 1920w" sizes="100vw" width="1920" height="1273" alt="" fetchpriority="high">
+    <div class="wrap">
+        <div class="pitch">
+            <h1>Every table, from hello to paid</h1>
+            <p>Take the order at the table, send it to the kitchen, and settle the bill in dollars or riel. Everyone on the team sees the same floor, live.</p>
+            <div class="actions">
+                <a class="button" href="#demo">Try a table</a>
+                <a class="button quiet" href="#how">See how it works</a>
+            </div>
+        </div>
+        <div class="scene" aria-hidden="true">
+            <div class="rig">
+                <div class="tablet">
+                <img class="on" src="img/floor-en.webp" width="1280" height="800" alt=""><img src="img/order-en.webp" width="1280" height="800" alt=""><img src="img/kitchen-en.webp" width="1280" height="800" alt=""><img src="img/bill-en.webp" width="1280" height="800" alt="">                </div>
+                <div class="handset"><img src="img/phone-waiter-en.webp" width="546" height="1064" alt=""></div>
+                <div class="notes">
+                <p class="on" data-state="free">Table 7 is free again</p><p data-state="seated">Table 5 has guests</p><p data-state="kitchen">Order from table 5 is in the kitchen</p><p data-state="bill">Table 3 paid $33.00 · 135,300 ៛</p>                </div>
+            </div>
+        </div>
+        <div class="route" role="group" aria-label="One table, start to finish">
+            <button type="button" data-state="free" aria-pressed="true">Free</button><button type="button" data-state="seated" aria-pressed="false">Seated</button><button type="button" data-state="kitchen" aria-pressed="false">Cooking</button><button type="button" data-state="bill" aria-pressed="false">Bill</button>        </div>
+    </div>
+</section>
+<section class="demo" id="demo" data-demo data-words="{&quot;free&quot;:&quot;Free&quot;,&quot;seated&quot;:&quot;Seated&quot;,&quot;kitchen&quot;:&quot;Cooking&quot;,&quot;bill&quot;:&quot;Bill&quot;}" data-said="{&quot;free&quot;:&quot;Table :table is free again&quot;,&quot;seated&quot;:&quot;Table :table has guests&quot;,&quot;kitchen&quot;:&quot;Order from table :table is in the kitchen&quot;,&quot;bill&quot;:&quot;Table :table asked for the bill&quot;,&quot;paid&quot;:&quot;Table :table paid :usd · :khr&quot;}" data-rate="4100">
+    <div class="wrap">
+        <div class="demo-words">
+            <h2>Try it: tap a table</h2>
+            <p>Each tap moves a table on. Guests sit down, the order goes to the kitchen, the bill comes, and the table is free again.</p>
+            <ul class="states">
+                <li data-state="free"><b data-count="free">4</b>Free</li>
+                <li data-state="seated"><b data-count="seated">2</b>Seated</li>
+                <li data-state="kitchen"><b data-count="kitchen">2</b>Cooking</li>
+                <li data-state="bill"><b data-count="bill">1</b>Bill</li>
+                </ul>
+            <p class="takings"><span>Paid in this demo</span><b data-usd>$0.00</b><small data-khr>0 ៛</small></p>
+            <p class="said" data-line>Tap a table to serve it</p>
+        </div>
+        <div class="stage">
+            <div class="room"  role="group" aria-label="Demo floor plan"  data-module="./site-3d.js" data-three="../vendor/three/three.js" data-models="models/floor.glb">
+    <p class="room-loading" role="status">Loading the 3D floor plan…</p>
+<div class="tables">
+            <button  type="button"  class="table round" data-table="1" data-state="seated" style="left:7em;top:10em;width:13em;height:13em">
+            <i style="left:114%;top:50%"></i><i style="left:-14%;top:50%"></i>            <span><b><span class="hidden">Table </span>1</b><small data-word>Seated</small></span>
+        </button>
+            <button  type="button"  class="table square" data-table="2" data-state="free" style="left:31em;top:9em;width:15em;height:15em">
+            <i style="left:25%;top:-13%"></i><i style="left:25%;top:113%"></i><i style="left:75%;top:-13%"></i><i style="left:75%;top:113%"></i>            <span><b><span class="hidden">Table </span>2</b><small data-word>Free</small></span>
+        </button>
+            <button  type="button"  class="table long" data-table="3" data-state="kitchen" style="left:60em;top:10em;width:30em;height:14em">
+            <i style="left:16.7%;top:-13%"></i><i style="left:16.7%;top:113%"></i><i style="left:50%;top:-13%"></i><i style="left:50%;top:113%"></i><i style="left:83.3%;top:-13%"></i><i style="left:83.3%;top:113%"></i>            <span><b><span class="hidden">Table </span>3</b><small data-word>Cooking</small></span>
+        </button>
+            <button  type="button"  class="table long" data-table="4" data-state="bill" style="left:8em;top:42em;width:29em;height:14em">
+            <i style="left:16.7%;top:-13%"></i><i style="left:16.7%;top:113%"></i><i style="left:50%;top:-13%"></i><i style="left:50%;top:113%"></i><i style="left:83.3%;top:-13%"></i><i style="left:83.3%;top:113%"></i>            <span><b><span class="hidden">Table </span>4</b><small data-word>Bill</small></span>
+        </button>
+            <button  type="button"  class="table round" data-table="5" data-state="seated" style="left:50em;top:38em;width:18em;height:18em">
+            <i style="left:114%;top:50%"></i><i style="left:50%;top:114%"></i><i style="left:-14%;top:50%"></i><i style="left:50%;top:-14%"></i>            <span><b><span class="hidden">Table </span>5</b><small data-word>Seated</small></span>
+        </button>
+            <button  type="button"  class="table square" data-table="6" data-state="free" style="left:77em;top:41em;width:14em;height:14em">
+            <i style="left:25%;top:-13%"></i><i style="left:25%;top:113%"></i><i style="left:75%;top:-13%"></i><i style="left:75%;top:113%"></i>            <span><b><span class="hidden">Table </span>6</b><small data-word>Free</small></span>
+        </button>
+            <button  type="button"  class="table square" data-table="7" data-state="free" style="left:18em;top:71em;width:14em;height:14em">
+            <i style="left:25%;top:-13%"></i><i style="left:25%;top:113%"></i><i style="left:75%;top:-13%"></i><i style="left:75%;top:113%"></i>            <span><b><span class="hidden">Table </span>7</b><small data-word>Free</small></span>
+        </button>
+            <button  type="button"  class="table round" data-table="8" data-state="kitchen" style="left:45em;top:70em;width:17em;height:17em">
+            <i style="left:114%;top:50%"></i><i style="left:50%;top:114%"></i><i style="left:-14%;top:50%"></i><i style="left:50%;top:-14%"></i>            <span><b><span class="hidden">Table </span>8</b><small data-word>Cooking</small></span>
+        </button>
+            <button  type="button"  class="table round" data-table="9" data-state="free" style="left:76em;top:73em;width:13em;height:13em">
+            <i style="left:114%;top:50%"></i><i style="left:-14%;top:50%"></i>            <span><b><span class="hidden">Table </span>9</b><small data-word>Free</small></span>
+        </button>
+    </div></div>
+            <p class="turn">Drag sideways to turn the room</p>
+        </div>
+    </div>
+</section>
+<section class="how wrap" id="how">
+    <h2>One table, start to finish</h2>
+    <div class="steps" data-scroll>
+                <details name="step" data-state="free"  open>
+                <summary>See the whole room</summary>
+                <p>Colours show which tables are free, busy, reserved or waiting for the bill. Tap one to seat guests, move them or join two tables.</p>
+                <img src="img/floor-en.webp" width="1280" height="800" loading="lazy" alt="Screen: See the whole room">
+            </details>
+                <details name="step" data-state="seated">
+                <summary>Take the order at the table</summary>
+                <p>Pick dishes by category, add a note such as “no chilli”, and send. Works on a phone, a tablet or the counter computer.</p>
+                <img src="img/order-en.webp" width="1280" height="800" loading="lazy" alt="Screen: Take the order at the table">
+            </details>
+                <details name="step" data-state="kitchen">
+                <summary>The kitchen sees it at once</summary>
+                <p>Tickets arrive in order with the time they have waited. When a dish is ready, the service team is told.</p>
+                <img src="img/kitchen-en.webp" width="1280" height="800" loading="lazy" alt="Screen: The kitchen sees it at once">
+            </details>
+                <details name="step" data-state="bill">
+                <summary>Settle in dollars or riel</summary>
+                <p>The total shows in both. Type what the guest gave and the change is worked out, then print the receipt.</p>
+                <img src="img/bill-en.webp" width="1280" height="800" loading="lazy" alt="Screen: Settle in dollars or riel">
+            </details>
+                <details name="step" data-state="done">
+                <summary>Know how the day went</summary>
+                <p>Sales, best dishes, cancelled dishes and the cash count of every shift, ready for the owner.</p>
+                <img src="img/reports.webp" width="1280" height="800" loading="lazy" alt="Screen: Know how the day went">
+            </details>
+            </div>
+</section>
+<section class="local wrap" id="features">
+    <h2>Made for how restaurants here work</h2>
+    <div class="tiles">
+                <article class="tile money">
+                <div class="about"><svg class="glyph" data-glyph viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" stroke-dasharray="50" d="M12 3.04v17.92M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="50;0"/></path></svg><div><h3>Two currencies, one total</h3><p>You set the exchange rate. Riel is rounded to the nearest 100.</p></div></div>
+                <figure class="receipt" aria-label="Example receipt">
+                <b class="shop">Sample POS</b>
+                <p>Table 5 · 4 guests</p>
+                <table>
+                <tr><td>2 × Beef Lok Lak</td><td>$13.00</td></tr>
+                <tr><td>1 × Fish Amok</td><td>$7.50</td></tr>
+                <tr><td>4 × Fresh coconut</td><td>$8.00</td></tr>
+                <tr class="sum"><th scope="row">Total</th><td>$28.50</td></tr>
+                <tr class="riel"><td></td><td>116,900 KHR</td></tr>
+                <tr><td>Cash received</td><td>$30.00</td></tr>
+                <tr><td>Change</td><td>6,200 KHR</td></tr>
+                </table>
+                <p>Thank you, see you again</p>
+                </figure>
+                </article>
+                <article class="tile language">
+                <div class="about"><svg class="glyph" data-glyph viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="49.36" d="M17.5 10.9V3.86a1.76 1.76 0 0 0-1.76-1.76H3.86a1.76 1.76 0 0 0-1.76 1.76V17.5L5.4 14.2H12"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="49.36;0"/></path><g opacity=".5"><path stroke-dasharray="28.96" d="M15.74 13.1h4.62a1.54 1.54 0 0 1 1.54 1.54v6.71L20.25 19.7h-4.51a1.54 1.54 0 0 1-1.54-1.54v-3.52a1.54 1.54 0 0 1 1.54-1.54z"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="28.96;28.96;0"/></path></g></g></svg><div><h3>Khmer or English</h3><p>Each device can show the staff screens in either language.</p></div></div>
+                <div class="art words" aria-hidden="true"><span lang="km">កម្មង់</span><span lang="en">Order</span></div>
+                </article>
+                <article class="tile void">
+                <div class="about"><svg class="glyph" data-glyph viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="15.68" height="11.2" x="4.16" y="10.32" stroke-dasharray="50.3" rx="2.02"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="50.3;0"/></rect><g opacity=".5"><path stroke-dasharray="20.8" d="M7.52 10.32V6.96a4.48 4.48 0 0 1 8.96 0v3.36"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="20.8;20.8;0"/></path></g></g></svg><div><h3>No quiet cancelling</h3><p>Once a dish is sent, only a manager’s PIN can cancel it, and it stays in the report.</p></div></div>
+                <div class="art pin" aria-hidden="true"><s>1 × Fish Amok</s><span>Manager’s PIN</span><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
+                </article>
+                <article class="tile telegram">
+                <div class="about"><svg class="glyph" data-glyph viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="18" d="M21 5l-2.5 15M21 5l-12 8.5"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.68s" values="18;0"/></path><path stroke-dasharray="24" d="M21 5l-19 7.5"><animate fill="freeze" attributeName="stroke-dashoffset" dur="0.68s" values="24;0"/></path><path stroke-dasharray="14" stroke-dashoffset="14" d="M18.5 20l-9.5 -6.5"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.68s" dur="0.51s" to="0"/></path><path stroke-dasharray="10" stroke-dashoffset="10" d="M2 12.5l7 1"><animate fill="freeze" attributeName="stroke-dashoffset" begin="0.68s" dur="0.51s" to="0"/></path><path stroke-dasharray="8" stroke-dashoffset="8" d="M12 16l-3 3M9 13.5l0 5.5"><animate fill="freeze" attributeName="stroke-dashoffset" begin="1.19s" dur="0.51s" to="0"/></path></g></svg><div><h3>Messages on Telegram</h3><p>Get a message when a shift opens or closes, and when a bill is paid.</p></div></div>
+                <div class="art chat" aria-hidden="true"><p><svg class="opened" data-glyph viewBox="0 0 24 24"><path fill="currentColor" fill-opacity="0" stroke="currentColor" stroke-dasharray="60" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12c0 -4.97 4.03 -9 9 -9c4.97 0 9 4.03 9 9c0 4.97 -4.03 9 -9 9c-4.97 0 -9 -4.03 -9 -9Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.02s" values="60;0"/><animate fill="freeze" attributeName="fill-opacity" begin="1.02s" dur="0.68s" to="1"/></path></svg>Shift #12 opened by Sokha</p><p><svg data-glyph viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="60" d="M3 12c0 -4.97 4.03 -9 9 -9c4.97 0 9 4.03 9 9c0 4.97 -4.03 9 -9 9c-4.97 0 -9 -4.03 -9 -9Z"><animate fill="freeze" attributeName="stroke-dashoffset" dur="1.02s" values="60;0"/></path><path stroke-dasharray="14" stroke-dashoffset="14" d="M8 12l3 3l5 -5"><animate fill="freeze" attributeName="stroke-dashoffset" begin="1.02s" dur="0.34s" to="0"/></path></g></svg>Table 5 paid $28.50 by cash</p></div>
+                </article>
+                <article class="tile tv">
+                <div class="about"><svg class="glyph" data-glyph viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="18.82" height="13.44" x="2.59" y="3.04" stroke-dasharray="61.06" rx="2.02"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="61.06;0"/></rect><line x1="12" x2="12" y1="16.48" y2="20.96" stroke-dasharray="4.49"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="4.49;0"/></line><line x1="7.52" x2="16.48" y1="20.96" y2="20.96" stroke-dasharray="8.97"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="8.97;0"/></line><g opacity=".5"><line x1="12" x2="12" y1="14.24" y2="6.96" stroke-dasharray="7.28"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="7.28;7.28;0"/></line><path stroke-dasharray="7.92" d="M9.2 9.76L12 6.96L14.8 9.76"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="7.92;7.92;0"/></path></g></g></svg><div><h3>A TV for the kitchen or guests</h3><p>Open one link on any TV with a browser and it stays up to date.</p></div></div>
+                <div class="art screen" aria-hidden="true"><small>Ready</small><b style="--i:0">3</b><b style="--i:1">8</b><b style="--i:2">5</b></div>
+                </article>
+                <article class="tile backup">
+                <div class="about"><svg class="glyph" data-glyph viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke-dasharray="31.59" d="M5 6c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5s-3.1 2.5-7 2.5S5 7.4 5 6z"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="31.59;0"/></path><path stroke-dasharray="19.9" d="M5 6v12c0 1.4 3.1 2.5 7 2.5"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="19.9;0"/></path><path stroke-dasharray="4.5" d="M19 6v4.5"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="4.5;0"/></path><path stroke-dasharray="7.9" d="M5 12c0 1.4 3.1 2.5 7 2.5"><animate fill="freeze" attributeName="opacity" dur="0.2s" values="0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.85s" keySplines="0.65 0 0.35 1" keyTimes="0;1" values="7.9;0"/></path><g opacity=".5"><circle cx="17.5" cy="17.5" r="3.75" stroke-dasharray="23.57"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="23.57;23.57;0"/></circle><line x1="17.5" x2="17.5" y1="17.5" y2="15.7" stroke-dasharray="1.81"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="1.81;1.81;0"/></line><line x1="17.5" x2="18.7" y1="17.5" y2="18.3" stroke-dasharray="1.45"><animate fill="freeze" attributeName="opacity" dur="0.34s" keyTimes="0;0.4;1" values="0;0;1"/><animate fill="freeze" attributeName="stroke-dashoffset" calcMode="spline" dur="0.99s" keySplines="0 0 1 1;0.65 0 0.35 1" keyTimes="0;0.138;1" values="1.45;1.45;0"/></line></g></g></svg><div><h3>Daily backup</h3><p>Switch it on and a copy of your data is kept every day.</p></div></div>
+                <div class="art days" aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i></div>
+                </article>
+            </div>
+</section>
+<section class="people" id="people">
+    <div class="wrap"><h2>Each person sees only their own work</h2></div>
+    <ul class="phones" data-scroll tabindex="0" aria-label="Each person sees only their own work">
+                <li style="--i:-2">
+                <div class="phone"><img src="img/phone-owner.webp" width="546" height="1064" loading="lazy" alt="Screen: Owner"></div>
+                <h3>Owner</h3><p>Sales, shifts and staff. With several restaurants, all of them behind one sign-in.</p>
+            </li>
+                <li style="--i:-1">
+                <div class="phone"><img src="img/phone-manager.webp" width="546" height="1064" loading="lazy" alt="Screen: Manager"></div>
+                <h3>Manager</h3><p>Menu, prices, tables and staff PINs. Approves cancelled dishes.</p>
+            </li>
+                <li style="--i:0">
+                <div class="phone"><img src="img/phone-cashier-en.webp" width="546" height="1064" loading="lazy" alt="Screen: Cashier"></div>
+                <h3>Cashier</h3><p>Opens the drawer, takes payment and counts the cash at the end.</p>
+            </li>
+                <li style="--i:1">
+                <div class="phone"><img src="img/phone-waiter-en.webp" width="546" height="1064" loading="lazy" alt="Screen: Waiter"></div>
+                <h3>Waiter</h3><p>Seats guests, takes orders and serves what is ready.</p>
+            </li>
+                <li style="--i:2">
+                <div class="phone"><img src="img/phone-kitchen-en.webp" width="546" height="1064" loading="lazy" alt="Screen: Kitchen"></div>
+                <h3>Kitchen</h3><p>The queue of dishes to cook, and nothing else.</p>
+            </li>
+            </ul>
+</section>
+<section class="start" id="start" data-scroll>
+    <img src="img/food.webp" srcset="img/food-small.webp 960w, img/food.webp 1920w" sizes="100vw" width="1920" height="1281" loading="lazy" alt="">
+    <div class="wrap">
+        <h2>Start with your own restaurant</h2>
+        <ol>
+                <li><h3>Contact us</h3><p>Tell us the name of your restaurant.</p></li>
+                <li><h3>We send your private link</h3><p>It comes with a username and a password that you change yourself.</p></li>
+                <li><h3>Add your menu and tables</h3><p>Then give each staff member a PIN and open your first shift.</p></li>
+                </ol>
+        <div class="actions"><a class="button" href="contact.html">Contact us</a><a class="button quiet" href="about.html">About us</a></div>
+        <p class="member">Already use it? Open the private link we sent you. Every restaurant has its own, so it is not listed here.</p>
+    </div>
+</section>
+</main>
+<footer class="foot">
+    <div class="wrap">
+        <p class="brand"><span>S</span>
+<b>Sample POS</b>
+</p>
+        <p>Point of sale for restaurants</p>
+        <nav aria-label="Point of sale for restaurants">
+            <a href="index.html">Home</a>
+            <a href="about.html">About us</a>
+            <a href="contact.html">Contact us</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

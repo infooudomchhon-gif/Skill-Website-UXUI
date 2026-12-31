@@ -1,0 +1,119 @@
+/* ================= Pages: products, one product, about, contact, footers ================= */
+:where(.sec) {
+    z-index: 1;
+    background: var(--paper);
+}
+.nav {
+    z-index: 40;
+    background: none;
+}
+.loud {
+    background: var(--loud);
+}
+.quiet {
+    background: var(--quiet);
+}
+.sec.off {
+    display: none;
+}
+[data-mode="page"] .top {
+    padding-top: calc(var(--gap) * 0.5 + 76px);
+}
+.top h1,
+.ttl {
+    font-size: calc(var(--hs) * clamp(44px, 6.2cqi, 108px));
+}
+.full a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.14em;
+}
+.lnk {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-underline-offset: 5px;
+    color: var(--brand);
+}
+.ic {
+    width: 1.35em;
+    height: 1.35em;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The page change itself moves too: a fade, a slide or a curtain. */
+/* The picture carries its own round corners, so it keeps its shape while it flies to the next page. */
+:is(.dish, .slide a, .shot) > img {
+    border-radius: inherit;
+}
+::view-transition-old(dish),
+::view-transition-new(dish) {
+    height: 100%;
+    object-fit: cover;
+}
+[data-mode="page"] .nav header {
+    view-transition-name: nav;
+}
+::view-transition-group(*) {
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-group(nav) {
+    z-index: 5;
+}
+::view-transition-group(dish) {
+    z-index: 4;
+    animation-duration: 0.65s;
+}
+::view-transition-old(root) {
+    animation: gone 0.22s both;
+}
+::view-transition-new(root) {
+    animation: come 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes gone {
+    to {
+        opacity: 0;
+    }
+}
+@keyframes come {
+    from {
+        opacity: 0;
+        translate: 0 34px;
+    }
+}
+[data-motion="calm"]::view-transition-new(root) {
+    animation: fadein 0.35s both;
+}
+@keyframes fadein {
+    from {
+        opacity: 0;
+    }
+}
+[data-motion="full"]::view-transition-old(root) {
+    animation: up 0.75s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+[data-motion="full"]::view-transition-new(root) {
+    animation: wipe 0.75s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+@keyframes up {
+    to {
+        translate: 0 -18%;
+        filter: brightness(0.5);
+    }
+}
+@keyframes wipe {
+    from {
+        clip-path: inset(100% 0 0 0);
+        translate: 0 12%;
+    }
+    to {
+        clip-path: inset(0);
+    }
+}

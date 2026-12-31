@@ -1,0 +1,242 @@
+/* ---------- One product ---------- */
+.back {
+    margin-bottom: 18px;
+    color: inherit;
+}
+.buy {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(28px, 4.5cqi, 84px);
+    align-items: start;
+}
+.buy .side {
+    position: sticky;
+    top: 100px;
+}
+.buy h1 {
+    font-size: calc(var(--hs) * clamp(42px, 5cqi, 84px));
+}
+.big {
+    position: relative;
+    aspect-ratio: 5 / 4;
+}
+.big img {
+    transition:
+        scale 0.8s var(--ease),
+        opacity 0.35s;
+    transform-origin: 46% 58%;
+}
+.big[data-v="1"] img {
+    scale: 1.8;
+}
+.thumbs {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+.thumbs button {
+    width: 96px;
+    height: 76px;
+    padding: 0;
+    border: 3px solid transparent;
+    border-radius: calc(14px * var(--corner));
+    overflow: hidden;
+    background: var(--line);
+}
+.thumbs [aria-pressed="true"] {
+    border-color: var(--brand);
+}
+.thumbs button:nth-child(2) img {
+    scale: 1.8;
+}
+.also {
+    color: var(--muted);
+    font-size: 18px;
+}
+.price {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 16px;
+    font-size: 30px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.price small {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--muted);
+}
+.opts {
+    border: 0;
+    margin: 22px 0 0;
+    padding: 0;
+    min-width: 0;
+}
+.opts legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: 600;
+}
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.chips label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 6px 18px;
+    border: 1.5px solid #8f8a81;
+    border-radius: calc(12px * var(--corner));
+    cursor: pointer;
+}
+.chips input {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.chips label:has(:checked) {
+    border-color: var(--brand);
+    background: var(--tint);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--brand);
+}
+.chips label:has(:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+.order {
+    display: flex;
+    gap: 12px;
+    margin-top: 26px;
+}
+.qty {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #8f8a81;
+    border-radius: calc(12px * var(--corner));
+}
+.qty button {
+    width: 48px;
+    height: 50px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 24px;
+}
+.qty output {
+    min-width: 26px;
+    text-align: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.order .b {
+    flex: 1;
+}
+.bump {
+    animation: bump 0.35s var(--ease);
+}
+@keyframes bump {
+    40% {
+        scale: 1.16;
+    }
+}
+.facts2 {
+    margin-top: 30px;
+}
+.facts2 details {
+    border-top: 1px solid var(--line);
+}
+.facts2 details:last-child {
+    border-bottom: 1px solid var(--line);
+}
+.facts2 summary {
+    padding-block: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.facts2 p {
+    padding-bottom: 16px;
+    color: var(--muted);
+}
+.also2 {
+    margin-top: var(--gap);
+}
+.also2 h2 {
+    font-size: calc(var(--hs) * clamp(30px, 3cqi, 48px));
+}
+.product2 {
+    background: var(--brand);
+    color: #fff;
+    overflow: clip;
+}
+[data-look="clean"] .product2 {
+    background: var(--tint);
+    color: var(--ink);
+}
+.plate {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34cqi) minmax(0, 1.1fr);
+    gap: 44px;
+    align-items: center;
+    min-height: min(640px, 74svh);
+}
+.plate .dish {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 14px rgb(255 255 255 / 0.16),
+        0 40px 80px rgb(0 0 0 / 0.32);
+    rotate: calc((var(--in, 1) - 1) * 40deg);
+}
+.plate .also,
+.plate .price small {
+    color: inherit;
+}
+.plate .opts:first-child {
+    margin-top: 0;
+}
+.plate .qty,
+.plate .chips label {
+    border-color: currentColor;
+}
+.plate .b {
+    background: #fff;
+    border-color: #fff;
+    color: var(--ink);
+}
+[data-look="clean"] .plate .b {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+.plate .order {
+    flex-wrap: wrap;
+}
+.order .b {
+    flex: 1 0 auto;
+}
+.nb {
+    white-space: nowrap;
+}
+.product2 h1 {
+    margin-bottom: clamp(16px, 2cqi, 40px);
+    font-size: calc(var(--hs) * clamp(52px, 10.5cqi, 200px));
+    text-align: center;
+}
+.strip3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 52px;
+    padding-top: 24px;
+    border-top: 1px solid currentColor;
+}

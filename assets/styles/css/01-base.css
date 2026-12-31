@@ -1,0 +1,347 @@
+/* ---------- Tokens: look, colour and font are three separate choices ---------- */
+:root {
+    --ink: #1c1b19;
+    --ink-2: #2a2825;
+    --ink-3: #3a3631;
+    --paper: #fff;
+    --quiet: #f6f5f2;
+    --line: #e2dfd8;
+    --muted: #5f5b54;
+    --soft: #cfc9c1;
+    --free: #15803d;
+    --blue: #1d4ed8;
+    --violet: #6d28d9;
+    --gap: clamp(64px, 9cqi, 132px);
+    --round: 20px;
+    /* Every rounded corner is its size × --corner, or --pill when it is fully round. */
+    --corner: 1;
+    --pill: 99px;
+    /* The shadow under every card, photo and big button. None as designed; give it a value here or in a look. */
+    --shadow: none;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --pop: cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+[data-tone="clay"] {
+    --brand: #c2410c;
+    --deep: #9a3412;
+    --accent: #fb923c;
+    --tint: #ffedd5;
+}
+[data-tone="teal"] {
+    --brand: #0f6f78;
+    --deep: #0b565d;
+    --accent: #2dd4bf;
+    --tint: #d8f1ef;
+}
+[data-tone="leaf"] {
+    --brand: #2f6b2f;
+    --deep: #245424;
+    --accent: #a3d977;
+    --tint: #e3f0d9;
+}
+[data-tone="plum"] {
+    --brand: #8a2857;
+    --deep: #6c1e44;
+    --accent: #f38bb5;
+    --tint: #fbe4ee;
+}
+[data-tone="ocean"] {
+    --brand: #1d5fa8;
+    --deep: #154578;
+    --accent: #5cc8f5;
+    --tint: #dcecfa;
+}
+/* Loud sections: dark in the bold look, light in the clean one. */
+[data-look="bold"] {
+    --loud: var(--ink);
+    --loud-2: var(--ink-2);
+    --on-loud: #fff;
+    --on-loud-2: #d6d2cc;
+    --loud-line: rgb(255 255 255 / 0.2);
+    --pick: var(--accent);
+}
+[data-look="clean"] {
+    --ink: #1b2220;
+    --ink-2: #28312e;
+    --ink-3: #38433f;
+    --quiet: #f4f6f4;
+    --line: #dfe4e1;
+    --muted: #56605c;
+    --round: 14px;
+    --gap: clamp(72px, 11cqi, 168px);
+    --loud: var(--quiet);
+    --loud-2: #fff;
+    --on-loud: var(--ink);
+    --on-loud-2: var(--muted);
+    --loud-line: var(--line);
+    --pick: var(--brand);
+}
+/* After both looks, so it wins over them. */
+[data-corner="sharp"] {
+    --round: 4px;
+    --corner: 0.25;
+    --pill: 4px;
+}
+/* Tiles, steps and cards in other colours would fight with a brand's own, so they are made from it. */
+[data-tone="own"] :is(.tiles, .acc, .deck, .doors) {
+    --blue: color-mix(in srgb, var(--brand) 55%, var(--ink));
+    --free: var(--deep);
+    --violet: var(--brand);
+}
+[data-tone="own"] .deck {
+    --violet: var(--deep);
+}
+[data-tone="own"] .h1 {
+    --blue: var(--brand);
+    --free: var(--brand);
+    --violet: var(--brand);
+}
+/* Six pairs. --hs is the headline's size and --hl its line height: every typeface needs its own, and Khmer needs others again. */
+[data-font="sign"] {
+    --head: Koulen, "Kantumruy Pro";
+    --body: "Kantumruy Pro";
+    --hw: 400;
+    --hs: 1;
+    --hl: 1.02;
+}
+[data-font="modern"] {
+    --head: Figtree, "Noto Sans Khmer";
+    --body: Figtree, "Noto Sans Khmer";
+    --hw: 700;
+    --hs: 0.82;
+    --hl: 1.05;
+    --ht: -0.025em;
+}
+[data-font="elegant"] {
+    --head: "Noto Serif Khmer";
+    --body: "Kantumruy Pro";
+    --hw: 400;
+    --hs: 0.78;
+    --hl: 1.12;
+    --ht: -0.02em;
+}
+[data-font="friendly"] {
+    --head: Rubik, Dangrek;
+    --body: Rubik, Battambang;
+    --hw: 600;
+    --hs: 0.8;
+    --hl: 1.06;
+    --ht: -0.02em;
+}
+[data-font="heritage"] {
+    --head: Moul;
+    --body: Battambang;
+    --hw: 400;
+    --hs: 0.68;
+    --hl: 1.25;
+}
+[data-font="story"] {
+    --head: "Noto Serif Khmer";
+    --body: Battambang;
+    --hw: 400;
+    --hs: 0.76;
+    --hl: 1.14;
+}
+[data-font="poster"] {
+    --head: Figtree, Koulen;
+    --body: Figtree, "Kantumruy Pro";
+    --hw: 800;
+    --hs: 0.86;
+    --hl: 1.02;
+    --ht: -0.03em;
+}
+:lang(km) {
+    --ht: 0;
+}
+[data-font="sign"]:lang(km) {
+    --hs: 0.76;
+    --hl: 1.55;
+}
+[data-font="modern"]:lang(km) {
+    --hs: 0.64;
+    --hl: 1.5;
+}
+[data-font="elegant"]:lang(km) {
+    --hs: 0.62;
+    --hl: 1.6;
+}
+[data-font="friendly"]:lang(km) {
+    --hs: 0.78;
+    --hl: 1.45;
+    --hw: 400;
+}
+[data-font="story"]:lang(km) {
+    --hs: 0.6;
+    --hl: 1.65;
+}
+[data-font="poster"]:lang(km) {
+    --hs: 0.72;
+    --hl: 1.55;
+    --hw: 400;
+}
+[data-font="heritage"]:lang(km) {
+    --hs: 0.56;
+    --hl: 1.95;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font:
+        400 17px/1.6 var(--body),
+        system-ui,
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+:lang(km) body {
+    line-height: 1.85;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+    margin: 0;
+    padding: 0;
+}
+ul,
+ol {
+    list-style: none;
+}
+h1,
+h2,
+.num {
+    font-family: var(--head), sans-serif;
+    font-weight: var(--hw);
+    line-height: var(--hl);
+    letter-spacing: var(--ht, 0);
+}
+h1,
+h2 {
+    text-wrap: balance;
+}
+h1 {
+    font-size: calc(var(--hs) * clamp(46px, 7cqi, 124px));
+}
+h2 {
+    font-size: calc(var(--hs) * clamp(38px, 4.4cqi, 76px));
+}
+h3 {
+    font-size: clamp(19px, 1.5cqi, 25px);
+    font-weight: 700;
+    line-height: 1.4;
+}
+:lang(km) h3 {
+    line-height: 1.7;
+}
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+a {
+    color: inherit;
+}
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+.sec {
+    position: relative;
+    container-type: inline-size;
+    scroll-margin-top: 0;
+}
+.in {
+    width: min(clamp(1000px, 78cqi, 1480px), 100% - 48px);
+    margin-inline: auto;
+}
+.pad {
+    padding-block: var(--gap);
+}
+.loud {
+    background: var(--loud);
+    color: var(--on-loud);
+}
+.quiet {
+    background: var(--quiet);
+}
+.say {
+    color: var(--muted);
+    font-size: clamp(17px, 1.35cqi, 22px);
+    max-width: 32em;
+}
+.loud .say {
+    color: var(--on-loud-2);
+}
+h1 + .say,
+h2 + .say {
+    margin-top: 20px;
+}
+.acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+.b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 8px 26px;
+    border: 2px solid var(--brand);
+    border-radius: calc(12px * var(--corner));
+    background: var(--brand);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background 0.16s,
+        border-color 0.16s,
+        transform 0.16s;
+}
+.b:hover {
+    background: var(--deep);
+    border-color: var(--deep);
+}
+.b:active {
+    transform: scale(0.97);
+}
+.b.q {
+    background: none;
+    border-color: currentColor;
+    color: inherit;
+}
+.b.q:hover {
+    background: rgb(127 127 127 / 0.16);
+}
+.shot {
+    overflow: hidden;
+    border-radius: var(--round);
+    background: var(--line);
+}
+
+/* Everything that takes --shadow. */
+:where(.b:not(.q), .shot, .tile, .bill, .wall button, .ask, .doors a, .cards4 li, .slide :is(a, .flat) > img, .map) {
+    box-shadow: var(--shadow);
+}

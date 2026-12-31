@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="km">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sample POS · អំពីយើង</title>
+    <meta name="description" content="ពេលតុពេញទាំងអស់ គ្មាននរណាមានពេលមើលអេ⁠ក្រង់ស្មុគស្មាញទេ។ ដូច្នេះយើងធ្វើឱ្យវាងាយ៖ ប្លង់តុមួយ កម្មង់មួយ វិក្កយបត្រមួយ ហើយគ្រប់គ្នាឃើញដូចគ្នា។">
+    <meta name="theme-color" content="#1C1B19">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2410C'/%3E%3C/svg%3E">
+        <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script>
+        // Set before first paint so capable browsers can show the 3D room's loading state immediately.
+        document.documentElement.classList.add('menu'); // on a phone the links fold behind a button
+        try {
+            const drawing = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+            if (drawing && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('will-3d');
+            drawing?.getExtension('WEBGL_lose_context')?.loseContext();
+        } catch {}
+    </script>
+    <script defer src="js/site.js" onerror="document.documentElement.classList.remove('will-3d', 'menu')"></script>
+</head>
+<body>
+<noscript><style>.bar.clear { background: #1c1b19; }</style></noscript>
+<header class="bar clear" data-bar>
+    <div class="top wrap">
+        <a class="brand" href="index-km.html" aria-label="Sample POS"><span>S</span>
+<b>Sample POS</b>
+</a>
+        <a class="call" href="contact-km.html">ទាក់ទងយើង</a>        <button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="ម៉ឺនុយ"><i></i></button>
+        <nav id="menu" aria-label="Sample POS">
+            <i class="mark" aria-hidden="true"></i>
+                <a href="index-km.html#demo">សាកមើល</a>
+                <a href="index-km.html#how">របៀបដំណើរការ</a>
+                <a href="index-km.html#features">មុខងារ</a>
+                <a href="about-km.html"  aria-current="page">អំពីយើង</a>
+                <a class="go" href="contact-km.html">ទាក់ទងយើង</a>
+                </nav>
+        <div class="langs" role="group" aria-label="ភាសា">
+            <button type="button" lang="km" data-set-lang="km" aria-pressed="true">ខ្មែរ</button>
+            <button type="button" lang="en" data-set-lang="en" aria-pressed="false">English</button>
+        </div>
+    </div>
+</header>
+<main id="main">
+<section class="lead" data-scroll>
+    <img src="img/hero.webp" srcset="img/hero-small.webp 960w, img/hero.webp 1920w" sizes="100vw" width="1920" height="1273" alt="" fetchpriority="high">
+    <div class="wrap pitch"><h1>ធ្វើឡើងសម្រាប់ម៉ោងរវល់បំផុត</h1><p>ពេលតុពេញទាំងអស់ គ្មាននរណាមានពេលមើលអេ⁠ក្រង់ស្មុគស្មាញទេ។ ដូច្នេះយើងធ្វើឱ្យវាងាយ៖ ប្លង់តុមួយ កម្មង់មួយ វិក្កយបត្រមួយ ហើយគ្រប់គ្នាឃើញដូចគ្នា។</p></div>
+</section>
+<section class="evening wrap" data-evening data-words="{&quot;free&quot;:&quot;ទំនេរ&quot;,&quot;seated&quot;:&quot;មានភ្ញៀវ&quot;,&quot;kitchen&quot;:&quot;នៅផ្ទះបាយ&quot;,&quot;bill&quot;:&quot;គិតលុយ&quot;}">
+    <h2>មួយល្ងាច ប្រព័ន្ធតែមួយ</h2>
+    <div class="hours">
+        <div class="sky" data-sky>
+            <p class="clock" aria-hidden="true"><span class="face"><i></i><i></i></span><b data-clock>16:30</b></p>
+            <div class="room"  aria-hidden="true"  data-module="./site-3d.js" data-three="../vendor/three/three.js" data-models="models/floor.glb">
+<div class="tables">
+            <span  class="table round" data-table="1" data-state="free" style="left:7em;top:10em;width:13em;height:13em">
+            <i style="left:114%;top:50%"></i><i style="left:-14%;top:50%"></i>            <span><b><span class="hidden">តុ </span>1</b><small data-word>ទំនេរ</small></span>
+        </span>
+            <span  class="table square" data-table="2" data-state="free" style="left:31em;top:9em;width:15em;height:15em">
+            <i style="left:25%;top:-13%"></i><i style="left:25%;top:113%"></i><i style="left:75%;top:-13%"></i><i style="left:75%;top:113%"></i>            <span><b><span class="hidden">តុ </span>2</b><small data-word>ទំនេរ</small></span>
+        </span>
+            <span  class="table long" data-table="3" data-state="free" style="left:60em;top:10em;width:30em;height:14em">
+            <i style="left:16.7%;top:-13%"></i><i style="left:16.7%;top:113%"></i><i style="left:50%;top:-13%"></i><i style="left:50%;top:113%"></i><i style="left:83.3%;top:-13%"></i><i style="left:83.3%;top:113%"></i>            <span><b><span class="hidden">តុ </span>3</b><small data-word>ទំនេរ</small></span>
+        </span>
+            <span  class="table long" data-table="4" data-state="free" style="left:8em;top:42em;width:29em;height:14em">
+            <i style="left:16.7%;top:-13%"></i><i style="left:16.7%;top:113%"></i><i style="left:50%;top:-13%"></i><i style="left:50%;top:113%"></i><i style="left:83.3%;top:-13%"></i><i style="left:83.3%;top:113%"></i>            <span><b><span class="hidden">តុ </span>4</b><small data-word>ទំនេរ</small></span>
+        </span>
+            <span  class="table round" data-table="5" data-state="free" style="left:50em;top:38em;width:18em;height:18em">
+            <i style="left:114%;top:50%"></i><i style="left:50%;top:114%"></i><i style="left:-14%;top:50%"></i><i style="left:50%;top:-14%"></i>            <span><b><span class="hidden">តុ </span>5</b><small data-word>ទំនេរ</small></span>
+        </span>
+            <span  class="table square" data-table="6" data-state="free" style="left:77em;top:41em;width:14em;height:14em">
+            <i style="left:25%;top:-13%"></i><i style="left:25%;top:113%"></i><i style="left:75%;top:-13%"></i><i style="left:75%;top:113%"></i>            <span><b><span class="hidden">តុ </span>6</b><small data-word>ទំនេរ</small></span>
+        </span>
+            <span  class="table square" data-table="7" data-state="free" style="left:18em;top:71em;width:14em;height:14em">
+            <i style="left:25%;top:-13%"></i><i style="left:25%;top:113%"></i><i style="left:75%;top:-13%"></i><i style="left:75%;top:113%"></i>            <span><b><span class="hidden">តុ </span>7</b><small data-word>ទំនេរ</small></span>
+        </span>
+            <span  class="table round" data-table="8" data-state="free" style="left:45em;top:70em;width:17em;height:17em">
+            <i style="left:114%;top:50%"></i><i style="left:50%;top:114%"></i><i style="left:-14%;top:50%"></i><i style="left:50%;top:-14%"></i>            <span><b><span class="hidden">តុ </span>8</b><small data-word>ទំនេរ</small></span>
+        </span>
+            <span  class="table round" data-table="9" data-state="free" style="left:76em;top:73em;width:13em;height:13em">
+            <i style="left:114%;top:50%"></i><i style="left:-14%;top:50%"></i>            <span><b><span class="hidden">តុ </span>9</b><small data-word>ទំនេរ</small></span>
+        </span>
+    </div></div>
+        </div>
+        <ol>
+                <li data-hour="16:30" data-tables="free free free free free free free free free"><time>16:30</time><h3>រាប់លុយក្នុងថត</h3><p>អ្នកគិតលុយរាប់លុយ រួចបើកវេន។ តុទំនេរទាំងអស់។</p></li>
+                <li data-hour="18:00" data-tables="seated free free free seated free free seated free"><time>18:00</time><h3>ភ្ញៀវដំបូងអង្គុយ</h3><p>អ្នករត់តុចុចលើតុ រួចទទួលកម្មង់នៅទីនោះតែម្តង។ មិនបាច់ប្រើក្រដាស មិនបាច់ដើរទៅបញ្ជរ។</p></li>
+                <li data-hour="19:30" data-tables="kitchen seated kitchen kitchen kitchen seated kitchen kitchen seated"><time>19:30</time><h3>តុពេញទាំងអស់</h3><p>កម្មង់ទៅដល់ផ្ទះបាយតាមលំដាប់ដែលបានផ្ញើ។ ពេលម្ហូបរួច អ្នករត់តុដឹងភ្លាម។</p></li>
+                <li data-hour="21:00" data-tables="bill free bill kitchen bill bill free bill free"><time>21:00</time><h3>គ្រប់គ្នាសុំគិតលុយ</h3><p>តម្លៃសរុបបង្ហាញជាដុល្លារ និងរៀល ហើយប្រព័ន្ធគណនាលុយអាប់ឱ្យ។ បន្ទាប់មកព្រីនវិក្កយបត្រ។</p></li>
+                <li data-hour="22:30" data-tables="free free free free free free free free free"><time>22:30</time><h3>បិទវេន ទៅផ្ទះ</h3><p>អ្នកគិតលុយរាប់លុយម្តងទៀត។ ម្ចាស់ហាងឃើញការលក់ ម្ហូបលក់ដាច់ និងលុយលើសឬខ្វះ ដោយមិនបាច់ទូរស័ព្ទសួរនរណា។</p></li>
+                </ol>
+    </div>
+</section>
+<section class="promises">
+    <div class="wrap">
+        <h2>អ្វីដែលអ្នកអាចទុកចិត្តបាន</h2>
+        <dl>
+            <div><dt>ប្រើភាសាខ្មែរបាន</dt><dd>អេ⁠ក្រង់បុគ្គលិកជាភាសាខ្មែរ ឬអង់គ្លេស តម្លៃជាដុល្លារ និងរៀល ហើយឈ្មោះម្ហូបជាភាសាខ្មែរលើក្រដាសផ្ទះបាយ។</dd></div><div><dt>ទិន្នន័យជារបស់អ្នក</dt><dd>ហាងថ្មីនីមួយៗមានកន្លែងទុកទិន្នន័យដាច់ដោយឡែក ហើយអ្នកអាចចម្លងទុករាល់ថ្ងៃ។</dd></div><div><dt>គ្មានអ្វីលាក់បាំង</dt><dd>ម្ហូបដែលបានលុប លុយលើសឬខ្វះ អ្នកណាបើកវេន មានក្នុងរបាយការណ៍ទាំងអស់។</dd></div><div><dt>ប្រើឧបករណ៍ដែលអ្នកមាន</dt><dd>ទូរស័ព្ទ ថេប្លេត ឬកុំព្យូទ័រ។ បើកក្នុងកម្មវិធីអ៊ីនធឺណិត មិនបាច់ដំឡើងអ្វីទេ។</dd></div>        </dl>
+    </div>
+</section>
+<section class="start" data-scroll>
+    <img src="img/food.webp" srcset="img/food-small.webp 960w, img/food.webp 1920w" sizes="100vw" width="1920" height="1281" loading="lazy" alt="">
+    <div class="wrap">
+        <h2>ប្រាប់យើងអំពីហាងរបស់អ្នក</h2>
+        <div class="actions"><a class="button" href="contact-km.html">ទាក់ទងយើង</a><a class="button quiet" href="index-km.html#demo">សាកលើតុមួយ</a></div>
+    </div>
+</section>
+</main>
+<footer class="foot">
+    <div class="wrap">
+        <p class="brand"><span>S</span>
+<b>Sample POS</b>
+</p>
+        <p>ប្រព័ន្ធលក់សម្រាប់ភោជនីយដ្ឋាន</p>
+        <nav aria-label="ប្រព័ន្ធលក់សម្រាប់ភោជនីយដ្ឋាន">
+            <a href="index-km.html">ទំព័រដើម</a>
+            <a href="about-km.html">អំពីយើង</a>
+            <a href="contact-km.html">ទាក់ទងយើង</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

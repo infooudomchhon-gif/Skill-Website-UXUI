@@ -1,0 +1,86 @@
+/* ---------- Only for the preview: the label above each style, and rules for showing every style at once. Finished sites leave this file out. ---------- */
+.tag {
+    display: none;
+}
+[data-mode="all"] .tag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    padding: 14px 24px;
+    background: #e9f0ff;
+    color: #10264f;
+    font:
+        500 15px/1.5 "Kantumruy Pro",
+        system-ui,
+        sans-serif;
+    border-block: 1px solid #c4d4f7;
+}
+.tag b {
+    font-weight: 700;
+}
+.tag span {
+    color: #3b5384;
+}
+.tag button {
+    margin-left: auto;
+    min-height: 44px;
+    padding: 6px 18px;
+    border: 0;
+    border-radius: 99px;
+    background: #1d4ed8;
+    color: #fff;
+    font-weight: 600;
+}
+.tag button[aria-pressed="true"] {
+    background: #15803d;
+}
+[data-mode="page"] .sec.off {
+    display: none;
+}
+[data-mode="all"] .nav {
+    --over: #fff;
+    --mark: #fff;
+    --cta: #fff;
+    --cta-ink: var(--ink);
+}
+.then {
+    display: none;
+}
+[data-mode="all"] .nav header {
+    position: relative;
+}
+[data-mode="all"] .nav > header {
+    margin-bottom: 96px;
+}
+[data-mode="all"] .then {
+    display: block;
+    padding-bottom: 34px;
+    background: var(--quiet);
+}
+.then p {
+    padding: 12px 24px;
+    color: #4a4640;
+    font:
+        500 15px/1.6 "Kantumruy Pro",
+        system-ui,
+        sans-serif;
+}
+.tag {
+    position: relative;
+    z-index: 3;
+}
+[data-mode="all"] .pad {
+    padding-top: 0;
+}
+[data-mode="all"] .pad > .tag {
+    margin-bottom: var(--gap);
+}
+[data-mode="all"] .nav {
+    background:
+        linear-gradient(rgb(18 12 8 / 0.62), rgb(18 12 8 / 0.3)),
+        var(--room) 50% 62% / cover;
+}
+[data-mode="all"] .foot5 {
+    position: relative;
+}

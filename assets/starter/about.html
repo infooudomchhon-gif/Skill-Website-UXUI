@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sample POS · About us</title>
+    <meta name="description" content="When every table is full, nobody has time for a complicated screen. So we keep this one simple: one floor, one order, one bill, and everyone sees the same thing.">
+    <meta name="theme-color" content="#1C1B19">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2410C'/%3E%3C/svg%3E">
+        <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script>
+        // Set before first paint so capable browsers can show the 3D room's loading state immediately.
+        document.documentElement.classList.add('menu'); // on a phone the links fold behind a button
+        try {
+            const drawing = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+            if (drawing && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('will-3d');
+            drawing?.getExtension('WEBGL_lose_context')?.loseContext();
+        } catch {}
+    </script>
+    <script defer src="js/site.js" onerror="document.documentElement.classList.remove('will-3d', 'menu')"></script>
+</head>
+<body>
+<noscript><style>.bar.clear { background: #1c1b19; }</style></noscript>
+<header class="bar clear" data-bar>
+    <div class="top wrap">
+        <a class="brand" href="index.html" aria-label="Sample POS"><span>S</span>
+<b>Sample POS</b>
+</a>
+        <a class="call" href="contact.html">Contact us</a>        <button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+        <nav id="menu" aria-label="Sample POS">
+            <i class="mark" aria-hidden="true"></i>
+                <a href="index.html#demo">Try it</a>
+                <a href="index.html#how">How it works</a>
+                <a href="index.html#features">Features</a>
+                <a href="about.html"  aria-current="page">About us</a>
+                <a class="go" href="contact.html">Contact us</a>
+                </nav>
+        <div class="langs" role="group" aria-label="Language">
+            <button type="button" lang="km" data-set-lang="km" aria-pressed="false">ខ្មែរ</button>
+            <button type="button" lang="en" data-set-lang="en" aria-pressed="true">English</button>
+        </div>
+    </div>
+</header>
+<main id="main">
+<section class="lead" data-scroll>
+    <img src="img/hero.webp" srcset="img/hero-small.webp 960w, img/hero.webp 1920w" sizes="100vw" width="1920" height="1273" alt="" fetchpriority="high">
+    <div class="wrap pitch"><h1>Built for the busiest hour</h1><p>When every table is full, nobody has time for a complicated screen. So we keep this one simple: one floor, one order, one bill, and everyone sees the same thing.</p></div>
+</section>
+<section class="evening wrap" data-evening data-words="{&quot;free&quot;:&quot;Free&quot;,&quot;seated&quot;:&quot;Seated&quot;,&quot;kitchen&quot;:&quot;Cooking&quot;,&quot;bill&quot;:&quot;Bill&quot;}">
+    <h2>One evening, one system</h2>
+    <div class="hours">
+        <div class="sky" data-sky>
+            <p class="clock" aria-hidden="true"><span class="face"><i></i><i></i></span><b data-clock>16:30</b></p>
+            <div class="room"  aria-hidden="true"  data-module="./site-3d.js" data-three="../vendor/three/three.js" data-models="models/floor.glb">
+<div class="tables">
+            <span  class="table round" data-table="1" data-state="free" style="left:7em;top:10em;width:13em;height:13em">
+            <i style="left:114%;top:50%"></i><i style="left:-14%;top:50%"></i>            <span><b><span class="hidden">Table </span>1</b><small data-word>Free</small></span>
+        </span>
+            <span  class="table square" data-table="2" data-state="free" style="left:31em;top:9em;width:15em;height:15em">
+            <i style="left:25%;top:-13%"></i><i style="left:25%;top:113%"></i><i style="left:75%;top:-13%"></i><i style="left:75%;top:113%"></i>            <span><b><span class="hidden">Table </span>2</b><small data-word>Free</small></span>
+        </span>
+            <span  class="table long" data-table="3" data-state="free" style="left:60em;top:10em;width:30em;height:14em">
+            <i style="left:16.7%;top:-13%"></i><i style="left:16.7%;top:113%"></i><i style="left:50%;top:-13%"></i><i style="left:50%;top:113%"></i><i style="left:83.3%;top:-13%"></i><i style="left:83.3%;top:113%"></i>            <span><b><span class="hidden">Table </span>3</b><small data-word>Free</small></span>
+        </span>
+            <span  class="table long" data-table="4" data-state="free" style="left:8em;top:42em;width:29em;height:14em">
+            <i style="left:16.7%;top:-13%"></i><i style="left:16.7%;top:113%"></i><i style="left:50%;top:-13%"></i><i style="left:50%;top:113%"></i><i style="left:83.3%;top:-13%"></i><i style="left:83.3%;top:113%"></i>            <span><b><span class="hidden">Table </span>4</b><small data-word>Free</small></span>
+        </span>
+            <span  class="table round" data-table="5" data-state="free" style="left:50em;top:38em;width:18em;height:18em">
+            <i style="left:114%;top:50%"></i><i style="left:50%;top:114%"></i><i style="left:-14%;top:50%"></i><i style="left:50%;top:-14%"></i>            <span><b><span class="hidden">Table </span>5</b><small data-word>Free</small></span>
+        </span>
+            <span  class="table square" data-table="6" data-state="free" style="left:77em;top:41em;width:14em;height:14em">
+            <i style="left:25%;top:-13%"></i><i style="left:25%;top:113%"></i><i style="left:75%;top:-13%"></i><i style="left:75%;top:113%"></i>            <span><b><span class="hidden">Table </span>6</b><small data-word>Free</small></span>
+        </span>
+            <span  class="table square" data-table="7" data-state="free" style="left:18em;top:71em;width:14em;height:14em">
+            <i style="left:25%;top:-13%"></i><i style="left:25%;top:113%"></i><i style="left:75%;top:-13%"></i><i style="left:75%;top:113%"></i>            <span><b><span class="hidden">Table </span>7</b><small data-word>Free</small></span>
+        </span>
+            <span  class="table round" data-table="8" data-state="free" style="left:45em;top:70em;width:17em;height:17em">
+            <i style="left:114%;top:50%"></i><i style="left:50%;top:114%"></i><i style="left:-14%;top:50%"></i><i style="left:50%;top:-14%"></i>            <span><b><span class="hidden">Table </span>8</b><small data-word>Free</small></span>
+        </span>
+            <span  class="table round" data-table="9" data-state="free" style="left:76em;top:73em;width:13em;height:13em">
+            <i style="left:114%;top:50%"></i><i style="left:-14%;top:50%"></i>            <span><b><span class="hidden">Table </span>9</b><small data-word>Free</small></span>
+        </span>
+    </div></div>
+        </div>
+        <ol>
+                <li data-hour="16:30" data-tables="free free free free free free free free free"><time>16:30</time><h3>Count the drawer</h3><p>The cashier counts the cash and opens the shift. Every table is free.</p></li>
+                <li data-hour="18:00" data-tables="seated free free free seated free free seated free"><time>18:00</time><h3>The first guests sit down</h3><p>A waiter taps the table and takes the order right there. No paper, no walk to the counter.</p></li>
+                <li data-hour="19:30" data-tables="kitchen seated kitchen kitchen kitchen seated kitchen kitchen seated"><time>19:30</time><h3>Every table is full</h3><p>Orders reach the kitchen in the order they were sent. When a dish is ready, the service team is told.</p></li>
+                <li data-hour="21:00" data-tables="bill free bill kitchen bill bill free bill free"><time>21:00</time><h3>Everyone wants the bill</h3><p>The total shows in dollars and in riel, and the change is worked out. Then the receipt prints.</p></li>
+                <li data-hour="22:30" data-tables="free free free free free free free free free"><time>22:30</time><h3>Close and go home</h3><p>The cashier counts again. The owner sees the sales, the best dishes and any difference in the cash, without calling anyone.</p></li>
+                </ol>
+    </div>
+</section>
+<section class="promises">
+    <div class="wrap">
+        <h2>What you can count on</h2>
+        <dl>
+            <div><dt>It speaks Khmer</dt><dd>Staff screens in Khmer or English, prices in dollars and riel, and Khmer dish names on the kitchen ticket.</dd></div><div><dt>Your data stays yours</dt><dd>New restaurants each get their own separate database, and you can keep a copy every day.</dd></div><div><dt>Nothing happens in secret</dt><dd>A cancelled dish, a difference in the cash, who opened the shift: it is all in the report.</dd></div><div><dt>Use what you have</dt><dd>A phone, a tablet or a computer. It opens in the browser, with nothing to install.</dd></div>        </dl>
+    </div>
+</section>
+<section class="start" data-scroll>
+    <img src="img/food.webp" srcset="img/food-small.webp 960w, img/food.webp 1920w" sizes="100vw" width="1920" height="1281" loading="lazy" alt="">
+    <div class="wrap">
+        <h2>Tell us about your restaurant</h2>
+        <div class="actions"><a class="button" href="contact.html">Contact us</a><a class="button quiet" href="index.html#demo">Try a table</a></div>
+    </div>
+</section>
+</main>
+<footer class="foot">
+    <div class="wrap">
+        <p class="brand"><span>S</span>
+<b>Sample POS</b>
+</p>
+        <p>Point of sale for restaurants</p>
+        <nav aria-label="Point of sale for restaurants">
+            <a href="index.html">Home</a>
+            <a href="about.html">About us</a>
+            <a href="contact.html">Contact us</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

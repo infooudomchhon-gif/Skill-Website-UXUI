@@ -1,0 +1,522 @@
+/* ---------- Navigation ---------- */
+/* live.js puts .on on the header once the page has moved. --over is the text on a clear bar: white over a dark top, ink over a light one. */
+.nav {
+    z-index: 40;
+    --over: var(--ink);
+    --mark: var(--brand);
+    --cta: var(--brand);
+    --cta-ink: #fff;
+}
+[data-look="bold"]:has(.sec:is(.h1, .h2, .h3, .product2):not(.off)) .nav {
+    --over: #fff;
+    --mark: #fff;
+    --cta: #fff;
+    --cta-ink: var(--ink);
+}
+[data-mode="page"] .nav {
+    position: sticky;
+    top: 0;
+    height: 0;
+}
+@media (scripting: none) {
+    [data-mode="page"] .nav {
+        position: relative;
+    }
+}
+.nav header {
+    position: absolute;
+    inset-inline: 0;
+    color: var(--over);
+}
+.nav header {
+    transition:
+        background-color 0.3s,
+        color 0.3s,
+        box-shadow 0.3s;
+}
+/* Only what has a colour of its own fades by itself; links inherit the header's fade (a fade on both would lag behind). */
+.nav .logo,
+.nav nav a,
+.nav .open {
+    transition:
+        background-color 0.3s,
+        box-shadow 0.3s;
+}
+.nav .b,
+.nav .logo svg {
+    transition:
+        background-color 0.3s,
+        border-color 0.3s,
+        color 0.3s,
+        transform 0.16s;
+}
+.nav .row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition:
+        height 0.4s var(--ease),
+        width 0.5s var(--ease),
+        padding 0.5s var(--ease),
+        margin 0.5s var(--ease),
+        background-color 0.3s,
+        box-shadow 0.3s;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-right: auto;
+    text-decoration: none;
+    font: var(--hw) 23px/1.3 var(--head);
+    white-space: nowrap;
+    min-height: 44px;
+}
+:lang(km) .logo {
+    font-size: 19px;
+    line-height: 1.8;
+}
+.logo svg {
+    width: 34px;
+    height: 34px;
+    flex: none;
+    color: var(--brand);
+    overflow: visible;
+}
+.nav .logo svg {
+    color: var(--mark);
+}
+.nav nav {
+    display: flex;
+    gap: 2px;
+}
+.nav nav a {
+    position: relative;
+    padding: 9px 14px;
+    border-radius: var(--pill);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+/* A line that grows under the link (1, 4, 5, 6), or a filled link (2, 7). */
+.nav:is(.n1, .n4, .n5, .n6) nav a::after {
+    content: "";
+    position: absolute;
+    inset: auto 14px 5px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    scale: 0 1;
+    transform-origin: 0 0;
+    transition: scale 0.35s var(--ease);
+}
+.nav nav a:is(:hover, [aria-current])::after {
+    scale: 1 1;
+}
+.nav:is(.n2, .n7) nav a:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.nav:is(.n2, .n7) nav a[aria-current] {
+    background: color-mix(in srgb, currentColor 17%, transparent);
+}
+.nav .b {
+    min-height: 44px;
+    padding: 4px 20px;
+    border-color: var(--cta);
+    border-radius: var(--pill);
+    background: var(--cta);
+    color: var(--cta-ink);
+    white-space: nowrap;
+}
+.nav .b:hover {
+    border-color: var(--deep);
+    background: var(--deep);
+    color: #fff;
+}
+.menu {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+}
+.menu i,
+.menu i::before {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: currentColor;
+}
+.menu i {
+    position: relative;
+    translate: 0 -4px;
+}
+.menu i::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    width: 15px;
+}
+.nav:not(.n3) .menu {
+    display: none;
+}
+/* 1 Full bar: solid from the start */
+.n1 header {
+    --over: var(--on-loud);
+    --mark: var(--pick);
+    --cta: var(--brand);
+    --cta-ink: #fff;
+    background: var(--loud);
+    border-bottom: 1px solid var(--loud-line);
+}
+.n1 .row {
+    height: 76px;
+}
+.n1 .on .row {
+    height: 62px;
+}
+.n1 .on {
+    box-shadow: 0 8px 26px rgb(0 0 0 / 0.14);
+}
+/* 2 Floating pill: always white */
+.n2 header {
+    --over: var(--ink);
+    --mark: var(--brand);
+    --cta: var(--brand);
+    --cta-ink: #fff;
+}
+.n2 .row {
+    gap: 14px;
+    /* As wide as its words need, never wider than the page. */
+    width: fit-content;
+    min-width: min(900px, 100% - 32px);
+    max-width: calc(100% - 32px);
+    margin: 18px auto 0;
+    padding: 7px 8px 7px 20px;
+    border-radius: var(--pill);
+    background: #fff;
+    box-shadow: 0 10px 34px rgb(0 0 0 / 0.16);
+}
+.n2 .on .row {
+    margin-top: 10px;
+    box-shadow:
+        0 0 0 1px var(--line),
+        0 14px 40px rgb(0 0 0 / 0.2);
+}
+/* 3 Full-screen menu: two words on the photo, two buttons once the page moves */
+.n3 .row {
+    justify-content: space-between;
+    padding: 18px clamp(16px, 3cqi, 44px);
+}
+.n3 .logo {
+    margin: 0;
+    padding: 6px 18px 6px 8px;
+    border-radius: var(--pill);
+}
+.n3 .open {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 50px;
+    padding: 0 6px 0 20px;
+    border: 0;
+    border-radius: var(--pill);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.n3 .on .row {
+    padding-block: 12px;
+}
+.n3 .on {
+    --over: var(--ink);
+    --mark: var(--brand);
+}
+.n3 .on .logo,
+.n3 .on .quick {
+    background: #fff;
+    box-shadow: 0 4px 18px rgb(0 0 0 / 0.14);
+}
+.n3 .on .open {
+    background: var(--ink);
+    color: #fff;
+    box-shadow:
+        0 0 0 1px rgb(255 255 255 / 0.22),
+        0 4px 18px rgb(0 0 0 / 0.14);
+}
+/* 4 Clear, then a white bar */
+.n4 .row,
+.n6 .row {
+    height: 88px;
+}
+.n4 .on .row,
+.n6 .on .row {
+    height: 66px;
+}
+:is(.n4, .n6) .on {
+    --over: var(--ink);
+    --mark: var(--brand);
+    --cta: var(--brand);
+    --cta-ink: #fff;
+    background: #fff;
+    box-shadow:
+        0 1px 0 var(--line),
+        0 10px 30px rgb(0 0 0 / 0.08);
+}
+/* 5 Clear with the logo in the middle, then the brand colour */
+.n5 .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    height: 92px;
+}
+.n5 .on .row {
+    height: 68px;
+}
+.n5 .on {
+    --over: #fff;
+    --mark: #fff;
+    --cta: #fff;
+    --cta-ink: var(--deep);
+    background: var(--deep);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.16);
+}
+.n5 .logo {
+    margin: 0;
+    font-size: 28px;
+}
+.nav.n5 .logo {
+    transition: font-size 0.4s var(--ease);
+}
+.n5 .logo svg {
+    width: 40px;
+    height: 40px;
+}
+:lang(km) .n5 .logo {
+    font-size: 23px;
+}
+.n5 .on .logo {
+    font-size: 22px;
+}
+:lang(km) .n5 .on .logo {
+    font-size: 19px;
+}
+.n5 .lead {
+    margin-left: -14px;
+}
+.n5 nav a {
+    padding-inline: 12px;
+}
+.n5 nav a::after {
+    inset-inline: 12px;
+}
+.n5 .rest {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    grid-column: 3;
+}
+.nav.n5 .b:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+}
+/* 6 Clear, leaves going down and comes back going up; the line shows how far down the page you are */
+.n6 header {
+    transition:
+        translate 0.45s var(--ease),
+        background-color 0.3s,
+        color 0.3s,
+        box-shadow 0.3s;
+}
+.n6 header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--brand);
+    scale: var(--read, 0) 1;
+    transform-origin: 0 0;
+}
+.n6 nav {
+    margin-right: auto;
+}
+.n6 .away:not(:has(:focus-visible)) {
+    translate: 0 calc(3px - 100%);
+}
+/* 7 Clear and wide, then a small dark pill */
+.n7 .row {
+    width: min(clamp(1000px, 78cqi, 1480px), 100% - 48px);
+    height: 84px;
+    margin: 0 auto;
+    border-radius: var(--pill);
+}
+.n7 .on {
+    --over: #fff;
+    --mark: var(--accent);
+    --cta: var(--brand);
+    --cta-ink: #fff;
+}
+.n7 .on .row {
+    width: min(900px, 100% - 24px);
+    height: 60px;
+    margin-top: 10px;
+    padding: 0 8px 0 20px;
+    background: var(--ink);
+    box-shadow:
+        0 0 0 1px rgb(255 255 255 / 0.22),
+        0 14px 40px rgb(0 0 0 / 0.28);
+}
+@container (max-width: 1100px) {
+    .n5 nav {
+        display: none;
+    }
+    .nav.n5 .menu {
+        display: grid;
+    }
+    .n5 .menu {
+        margin-left: -10px;
+    }
+}
+@container (max-width: 940px) {
+    .nav nav {
+        display: none;
+    }
+    .nav:not(.n3) .menu {
+        display: grid;
+    }
+    .n5 .menu {
+        margin-left: -10px;
+    }
+    .nav .row {
+        gap: 6px;
+    }
+    .nav:is(.n1, .n4, .n6, .n7) .row {
+        height: 70px;
+    }
+    .nav:is(.n1, .n4, .n6, .n7) .on .row {
+        height: 58px;
+    }
+    .n5 .row,
+    .n5 .on .row {
+        height: 64px;
+    }
+    .n2 .row,
+    .n7 .on .row {
+        padding-left: 14px;
+    }
+    .n7 .row {
+        width: calc(100% - 40px);
+    }
+    .logo {
+        font-size: clamp(15px, 4.8cqi, 20px);
+        gap: 7px;
+    }
+    :lang(km) .logo {
+        font-size: clamp(14px, 4.4cqi, 18px);
+    }
+    .nav.n5 .logo,
+    .nav.n5 .on .logo {
+        font-size: clamp(15px, 4.6cqi, 22px);
+    }
+    :lang(km) .nav.n5 .logo,
+    :lang(km) .nav.n5 .on .logo {
+        font-size: clamp(14px, 4.2cqi, 19px);
+    }
+    .nav.n5 .logo svg {
+        width: 28px;
+        height: 28px;
+    }
+    .n5 .b {
+        padding-inline: 14px;
+    }
+    /* A long business name takes a second line, so the buttons keep their place. */
+    .nav .logo {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+    .nav .logo span {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        white-space: normal;
+        line-height: 1.25;
+    }
+    :lang(km) .nav .logo span {
+        line-height: 1.6;
+    }
+    .nav .logo svg,
+    .nav .b,
+    .nav .menu {
+        flex: none;
+    }
+}
+@container (max-width: 359px) {
+    .nav .b {
+        display: none;
+    }
+}
+dialog.full {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--brand);
+    color: #fff;
+}
+dialog.full[open] {
+    animation: curtain 0.6s var(--ease);
+}
+@keyframes curtain {
+    from {
+        clip-path: inset(0 0 100% 0);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+.full .x {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    font-size: 26px;
+    line-height: 1;
+}
+.full div {
+    display: grid;
+    align-content: center;
+    min-height: 100%;
+    padding: 84px clamp(24px, 7vw, 110px) 40px;
+}
+.full a {
+    width: fit-content;
+    font: var(--hw) calc(var(--hs) * clamp(42px, min(9vw, 13svh), 112px))/calc(var(--hl) * 1.06) var(--head);
+    text-decoration: none;
+}
+.full a:hover {
+    color: var(--tint);
+    translate: 14px 0;
+}
+.full a {
+    transition:
+        translate 0.3s var(--ease),
+        color 0.2s;
+}
+.m[data-motion="full"] .full[open] a {
+    animation: rise 0.7s calc(var(--i) * 70ms + 0.15s) var(--ease) backwards;
+}
+.full p {
+    margin-top: 28px;
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sample POS · Contact us</title>
+    <meta name="description" content="Leave your name and a number. We will call or message you back.">
+    <meta name="theme-color" content="#1C1B19">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2410C'/%3E%3C/svg%3E">
+        <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script>
+        // Set before first paint so capable browsers can show the 3D room's loading state immediately.
+        document.documentElement.classList.add('menu'); // on a phone the links fold behind a button
+        try {
+            const drawing = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+            if (drawing && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('will-3d');
+            drawing?.getExtension('WEBGL_lose_context')?.loseContext();
+        } catch {}
+    </script>
+    <script defer src="js/site.js" onerror="document.documentElement.classList.remove('will-3d', 'menu')"></script>
+</head>
+<body>
+<noscript><style>.bar.clear { background: #1c1b19; }</style></noscript>
+<header class="bar clear" data-bar>
+    <div class="top wrap">
+        <a class="brand" href="index.html" aria-label="Sample POS"><span>S</span>
+<b>Sample POS</b>
+</a>
+                <button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i></button>
+        <nav id="menu" aria-label="Sample POS">
+            <i class="mark" aria-hidden="true"></i>
+                <a href="index.html#demo">Try it</a>
+                <a href="index.html#how">How it works</a>
+                <a href="index.html#features">Features</a>
+                <a href="about.html">About us</a>
+                <a class="go" href="contact.html"  aria-current="page">Contact us</a>
+                </nav>
+        <div class="langs" role="group" aria-label="Language">
+            <button type="button" lang="km" data-set-lang="km" aria-pressed="false">ខ្មែរ</button>
+            <button type="button" lang="en" data-set-lang="en" aria-pressed="true">English</button>
+        </div>
+    </div>
+</header>
+<main id="main">
+<section class="talk" data-scroll>
+    <img src="img/hero.webp" srcset="img/hero-small.webp 960w, img/hero.webp 1920w" sizes="100vw" width="1920" height="1273" alt="" fetchpriority="high">
+    <div class="wrap">
+        <div class="pitch">
+            <h1>Tell us about your restaurant</h1>
+            <p>Leave your name and a number. We will call or message you back.</p>
+                <dl class="ways">
+                <div><dt>Call</dt><dd><a href="tel:+85500000000">+855 00 000 000</a></dd></div>
+                <div><dt>Telegram</dt><dd><a href="#">@example</a></dd></div>
+                <div><dt>Email</dt><dd><a href="mailto:hello@example.com">hello@example.com</a></dd></div>
+                <div><dt>Visit</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Phnom%20Penh"  target="_blank" rel="noopener">Phnom Penh</a></dd></div>
+                </dl>
+                </div>
+        <div class="tray" id="slip"><div class="slip">
+            <header><b>Sample POS</b><span>30/12/2026 21:42</span></header>
+                <!-- Point this at your own endpoint; validate and rate-limit there. --><form method="post" action=""  data-slip>
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="80" value="" required>
+                <label for="reach">Phone or Telegram</label>
+                <input id="reach" name="reach" type="text" autocomplete="tel" maxlength="80" value="" required>
+                <label for="restaurant">Restaurant <small>optional</small></label>
+                <input id="restaurant" name="restaurant" type="text" autocomplete="organization" maxlength="80" value="" >
+                <label for="message">What would you like to ask?</label>
+                <textarea id="message" name="message" rows="4" maxlength="1000" required></textarea>
+                <p class="hidden" aria-hidden="true"><label>Website <input name="company_site" tabindex="-1" autocomplete="off"></label></p>
+                <button class="button">Send message</button>
+                </form>
+                </div></div>
+    </div>
+</section>
+<section class="next wrap">
+    <h2>What happens next</h2>
+    <ol><li><h3>We talk</h3><p>About your tables, your menu and how you work today.</p></li><li><h3>We send your private link</h3><p>It comes with a username and a password that you change yourself.</p></li><li><h3>You open your first shift</h3><p>Add your menu and tables, give each staff member a PIN, and start.</p></li></ol>
+</section>
+</main>
+<footer class="foot">
+    <div class="wrap">
+        <p class="brand"><span>S</span>
+<b>Sample POS</b>
+</p>
+        <p>Point of sale for restaurants</p>
+        <nav aria-label="Point of sale for restaurants">
+            <a href="index.html">Home</a>
+            <a href="about.html">About us</a>
+            <a href="contact.html">Contact us</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

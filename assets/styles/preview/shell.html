@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Website styles</title>
+        <style id="fonts">
+            /*FONTS*/
+        </style>
+        <style>
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                height: 100%;
+                margin: 0;
+            }
+            h1,
+            p,
+            fieldset,
+            legend {
+                margin: 0;
+                padding: 0;
+                border: 0;
+            }
+            body {
+                display: grid;
+                grid-template-columns: 316px minmax(0, 1fr);
+                background: #dfe3ea;
+                color: #142033;
+                font:
+                    400 15px/1.55 'Kantumruy Pro',
+                    system-ui,
+                    sans-serif;
+                overflow: hidden;
+            }
+            button {
+                font: inherit;
+                color: inherit;
+                cursor: pointer;
+            }
+            :focus-visible {
+                outline: 3px solid #1d4ed8;
+                outline-offset: 2px;
+            }
+            aside {
+                display: flex;
+                flex-direction: column;
+                min-height: 0;
+                background: #fff;
+                border-right: 1px solid #cfd5df;
+            }
+            .scroll {
+                flex: 1;
+                overflow: auto;
+                padding: 18px 18px 22px;
+                display: grid;
+                align-content: start;
+                gap: 20px;
+                scrollbar-width: thin;
+            }
+            h1 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
+            legend {
+                margin-bottom: 7px;
+                font-weight: 600;
+            }
+            .hint {
+                color: #51607a;
+                font-size: 14px;
+            }
+            .set {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .set button {
+                flex: 1 1 auto;
+                min-height: 40px;
+                padding: 4px 12px;
+                border: 1.5px solid #cfd5df;
+                border-radius: 9px;
+                background: #fff;
+            }
+            .set button:hover {
+                border-color: #7d8ca8;
+            }
+            .set [aria-pressed='true'] {
+                border-color: #1d4ed8;
+                background: #e9f0ff;
+                color: #12337f;
+                font-weight: 600;
+            }
+            .col {
+                display: grid;
+            }
+            .col button {
+                text-align: left;
+            }
+            .col small {
+                display: block;
+                color: #51607a;
+                font-size: 13.5px;
+                font-weight: 400;
+            }
+            .pair button {
+                flex-basis: 46%;
+            }
+            .dots button {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-basis: 46%;
+            }
+            .dots i {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+            }
+            .fonts button {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                min-height: 52px;
+            }
+            .fonts span {
+                font-size: 20px;
+                line-height: 1.8;
+                white-space: nowrap;
+            }
+            .num button {
+                flex: 1 1 0;
+                padding-inline: 4px;
+            }
+            .part {
+                display: grid;
+                grid-template-columns: 92px 1fr;
+                align-items: center;
+                gap: 8px;
+            }
+            .part + .part {
+                margin-top: 7px;
+            }
+            .part > button {
+                padding: 6px 0;
+                border: 0;
+                background: none;
+                text-align: left;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+                text-decoration-color: #b6c0d2;
+            }
+            .foot {
+                padding: 12px 18px;
+                border-top: 1px solid #cfd5df;
+            }
+            .foot button {
+                width: 100%;
+                min-height: 46px;
+                border: 0;
+                border-radius: 10px;
+                background: #142033;
+                color: #fff;
+                font-weight: 600;
+            }
+            .foot button:hover {
+                background: #26375a;
+            }
+            main {
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+                min-height: 0;
+            }
+            .top {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px 14px;
+                padding: 10px 16px;
+                background: #fff;
+                border-bottom: 1px solid #cfd5df;
+            }
+            .top .set {
+                flex-wrap: nowrap;
+            }
+            .top .set button {
+                min-height: 40px;
+                white-space: nowrap;
+            }
+            .top .end {
+                margin-left: auto;
+            }
+            .play {
+                min-height: 40px;
+                padding: 4px 16px;
+                border: 0;
+                border-radius: 9px;
+                background: #1d4ed8;
+                color: #fff;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+            #tune {
+                display: none;
+            }
+            .tabs2 {
+                flex-wrap: nowrap;
+                gap: 2px;
+                padding: 0 12px;
+                background: #fff;
+                border-bottom: 1px solid #cfd5df;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            .tabs2 button {
+                flex: none;
+                min-height: 44px;
+                padding: 4px 14px;
+                border: 0;
+                border-radius: 0;
+            }
+            .tabs2 [aria-pressed='true'] {
+                background: none;
+                box-shadow: inset 0 -3px #1d4ed8;
+            }
+            .sub {
+                margin: 14px 0 7px;
+                font-weight: 600;
+            }
+            .view {
+                position: relative;
+                flex: 1;
+                min-height: 0;
+                overflow: hidden;
+            }
+            iframe {
+                position: absolute;
+                left: 50%;
+                top: 0;
+                border: 0;
+                background: #fff;
+                transform-origin: 0 0;
+            }
+            .view.device iframe {
+                border-radius: 26px;
+                box-shadow:
+                    0 0 0 10px #14110f,
+                    0 20px 50px rgb(20 32 51 / 0.3);
+            }
+            @media (max-width: 860px) {
+                body {
+                    display: flex;
+                    flex-direction: column;
+                }
+                main {
+                    flex: 1;
+                }
+                aside {
+                    position: fixed;
+                    z-index: 5;
+                    inset: 0;
+                    border: 0;
+                    visibility: hidden;
+                    translate: 0 100%;
+                    transition:
+                        translate 0.3s,
+                        visibility 0.3s;
+                }
+                body.tune aside {
+                    visibility: visible;
+                    translate: 0 0;
+                }
+                .size,
+                .hint.wide {
+                    display: none;
+                }
+                .top {
+                    flex-wrap: nowrap;
+                    gap: 6px;
+                    padding: 8px;
+                }
+                .top .set button {
+                    padding-inline: 9px;
+                }
+                .play {
+                    padding-inline: 11px;
+                    font-size: 14px;
+                }
+                #tune {
+                    display: block;
+                    margin-left: auto;
+                    background: #142033;
+                }
+                .top .end {
+                    margin: 0;
+                }
+                .done {
+                    display: block !important;
+                }
+            }
+            @media (max-width: 420px) {
+                .top .set button {
+                    font-size: 13.5px;
+                    padding-inline: 7px;
+                }
+            }
+            .done {
+                display: none;
+                margin-bottom: 8px;
+                background: #1d4ed8 !important;
+            }
+        </style>
+    </head>
+    <body>
+        <aside aria-label="Choices">
+            <div class="scroll" id="panel"></div>
+            <div class="foot"><button class="done" id="done"></button><button id="copy"></button></div>
+        </aside>
+        <main>
+            <div class="top">
+                <div class="set" data-k="mode"></div>
+                <div class="set size" data-k="size"></div>
+                <button class="play end" id="play"></button>
+                <div class="set" data-k="lang"></div>
+                <button class="play" id="tune"></button>
+            </div>
+            <div class="tabs2 set" data-k="view"></div>
+            <div class="view"><iframe title="Preview"></iframe></div>
+        </main>
+        <script id="stage" type="application/json">
+            /*STAGE*/
+        </script>
+        <script id="info" type="application/json">
+            /*INFO*/
+        </script>
+        <script id="img" type="application/json">
+            /*IMG*/
+        </script>
+        <script>
+            'use strict';
+            const $ = (s) => document.querySelector(s),
+                view = $('.view'),
+                frame = $('iframe');
+            // Every business, ready-made set and number of styles comes from the skill's own files (build-preview.mjs).
+            const { BUSINESS, SETS, COUNT, CHOICES, DOT } = JSON.parse($('#info').textContent);
+            const T = {
+                trade: { name: ['Business', 'ប្រភេទអាជីវកម្ម'], v: BUSINESS },
+                ...Object.fromEntries(Object.entries(CHOICES).map(([key, { name, values }]) => [key, { name, v: values }])),
+                mode: { v: { all: ['All styles', 'គ្រប់ស្ទីល'], page: ['My page', 'ទំព័រខ្ញុំ'] } },
+                size: { v: { desktop: ['Desktop', 'កុំព្យូទ័រ'], tablet: ['Tablet', 'ថេប្លេត'], phone: ['Phone', 'ទូរស័ព្ទ'] } },
+                view: {
+                    v: {
+                        home: ['Home', 'ទំព័រដើម'],
+                        products: ['Products', 'ផលិតផល'],
+                        product: ['One product', 'ផលិតផលមួយ'],
+                        about: ['About us', 'អំពីយើង'],
+                        contact: ['Contact', 'ទំនាក់ទំនង'],
+                        footer: ['Footers', 'Footer'],
+                    },
+                },
+                lang: { v: { en: ['EN', 'EN'], km: ['ខ្មែរ', 'ខ្មែរ'] } },
+            };
+            const FACE = Object.fromEntries(Object.entries(CHOICES.font.families).map(([key, list]) => [key, list.map((name) => `"${name}"`).join()]));
+            const PARTS = [
+                    ['nav', 'Navigation', 'របារម៉ឺនុយ'],
+                    ['hero', 'Hero', 'Hero'],
+                    ['features', 'Features', 'ចំណុចពិសេស'],
+                    ['steps', 'Steps', 'ជំហាន'],
+                    ['menu', 'Menu', 'មុខម្ហូប'],
+                    ['gallery', 'Photos', 'រូបភាព'],
+                    ['hours', 'Hours, map', 'ម៉ោង ទីតាំង'],
+                    ['faq', 'Questions', 'សំណួរ'],
+                    ['products', 'Products', 'ផលិតផល'],
+                    ['product', 'One product', 'ផលិតផលមួយ'],
+                    ['about', 'About us', 'អំពីយើង'],
+                    ['contact', 'Contact', 'ទំនាក់ទំនង'],
+                    ['foot', 'Footer', 'Footer'],
+                ].map(([group, ...names]) => [group, COUNT[group] ?? 0, ...names]),
+                OWN = { products: 1, product: 1, about: 1, contact: 1 };
+            let S = {
+                mode: 'all',
+                view: 'home',
+                item: 'd2',
+                size: 'desktop',
+                lang: 'en',
+                menu: true,
+                gallery: true,
+                hours: true,
+                faq: true,
+                trade: SETS.pos.trade,
+                corner: 'round',
+                ...SETS.pos.choices,
+            };
+            const l = (p) => p[S.lang === 'km' ? 1 : 0],
+                say = (en, km) => l([en, km]),
+                send = (m) => frame.contentWindow.postMessage({ story: 1, ...m }, '*');
+            const opts = (k, f = (x) => l(x[1])) =>
+                Object.entries(T[k].v)
+                    .map((x) => `<button data-v="${x[0]}" aria-pressed="${S[k] === x[0]}">${f(x)}</button>`)
+                    .join('');
+            const group = (k, c, f) => `<fieldset><legend>${l(T[k].name)}</legend><div class="set ${c}" data-k="${k}">${opts(k, f)}</div></fieldset>`;
+            function draw() {
+                document.documentElement.lang = S.lang;
+                const p = $('#panel'),
+                    y = p.scrollTop,
+                    had = document.activeElement,
+                    mark = had?.closest?.('[data-k]') && [had.closest('[data-k]').dataset.k, had.dataset.v];
+                p.innerHTML = `<div><h1>${say('Website styles', 'ស្ទីលគេហទំព័រ')}</h1><p class="hint">${say('Sample businesses. Change anything and watch the page.', 'អាជីវកម្មគំរូ។ ប្ដូរអ្វីក៏បាន ហើយមើលទំព័រ។')}</p></div>
+        ${group('trade', 'pair')}
+        <fieldset><legend>${say('Ready-made sets', 'ឈុតស្រាប់')}</legend><div class="set col" data-k="ready">${Object.entries(SETS)
+            .map(
+                ([k, { name, choices: v }]) =>
+                    `<button data-v="${k}" aria-pressed="${Object.keys(v).every((x) => v[x] === S[x])}">${l([name.en, name.km])}<small>${l(T.look.v[v.look])} · ${l(T.font.v[v.font])} · ${l(T.motion.v[v.motion])}</small></button>`,
+            )
+            .join('')}</div></fieldset>
+        ${group('look', '')}${group('corner', '')}${group('tone', 'dots', (x) => `<i style="background:${DOT[x[0]]}"></i>${l(x[1])}`)}${group('font', 'col fonts', (x) => `${l(x[1])}<span style='font-family:${FACE[x[0]]}'>Food អាហារ</span>`)}${group('motion', '')}
+        <fieldset><legend>${say('Home page', 'ទំព័រដើម')}</legend>${PARTS.map(([k, n, en, km]) => `${k === 'products' ? `<p class="sub">${say('Other pages', 'ទំព័រផ្សេងទៀត')}</p>` : k === 'foot' ? `<p class="sub">${say('Every page', 'គ្រប់ទំព័រ')}</p>` : ''}<div class="part"><button data-go="${k}">${say(en, km)}</button><div class="set num" data-k="${k}">${n ? Array.from({ length: n }, (_, i) => `<button data-v="${i + 1}" aria-pressed="${S[k] === i + 1}" aria-label="${say(en, km)} ${i + 1}">${i + 1}</button>`).join('') : `<button data-v="yes" aria-pressed="${S[k]}">${say('Show', 'បង្ហាញ')}</button><button data-v="no" aria-pressed="${!S[k]}">${say('Hide', 'លាក់')}</button>`}</div></div>`).join('')}</fieldset>`;
+                for (const k of ['mode', 'size', 'lang', 'view']) $(`main [data-k="${k}"]`).innerHTML = opts(k);
+                if (S.mode === 'page') $('main [data-v="footer"]').remove();
+                $('#play').textContent = say('Replay', 'ចាក់ឡើងវិញ');
+                $('#tune').textContent = say('Change', 'ប្ដូរ');
+                $('#done').textContent = say('See the page', 'មើលទំព័រ');
+                $('#copy').textContent = say('Copy my choices', 'ចម្លងជម្រើសខ្ញុំ');
+                p.scrollTop = y;
+                if (mark) document.querySelector(`[data-k="${mark[0]}"] [data-v="${mark[1]}"]`)?.focus({ preventScroll: true });
+            }
+            function fit() {
+                const W = view.clientWidth,
+                    H = view.clientHeight,
+                    small = innerWidth <= 860,
+                    dev = !small && S.size !== 'desktop';
+                let w = small ? W : 1440,
+                    h,
+                    s = 1;
+                if (dev) {
+                    [w, h] = S.size === 'phone' ? [390, 844] : [820, 1180];
+                    s = Math.min(1, (H - 48) / h, (W - 48) / w);
+                } else {
+                    s = W > w ? 1 : W / w;
+                    if (W > w) w = W;
+                    h = H / s;
+                }
+                view.classList.toggle('device', dev);
+                Object.assign(frame.style, {
+                    width: w + 'px',
+                    height: h + 'px',
+                    transform: `translate(${(-w * s) / 2}px, ${dev ? (H - h * s) / 2 : 0}px) scale(${s})`,
+                });
+            }
+            const save = () => {
+                try {
+                    localStorage.setItem('story-styles', JSON.stringify(S));
+                } catch {}
+            };
+            const home = (k) =>
+                k === 'foot' ? (S.mode === 'all' ? 'footer' : S.view) : OWN[k] ? k : k === 'nav' && S.mode === 'page' ? S.view : 'home';
+            function set(v) {
+                S = { ...S, ...v };
+                if (S.mode === 'page' && S.view === 'footer') S.view = 'home';
+                draw();
+                fit();
+                send({ state: S });
+                save();
+            }
+            document.addEventListener('click', (e) => {
+                const go = e.target.closest('[data-go]'),
+                    b = e.target.closest('[data-v]');
+                if (go) {
+                    document.body.classList.remove('tune');
+                    set({ view: home(go.dataset.go) });
+                    return send({ go: [go.dataset.go, S[go.dataset.go] === true ? 0 : +S[go.dataset.go]] });
+                }
+                if (!b) return;
+                const k = b.closest('[data-k]').dataset.k,
+                    v = b.dataset.v;
+                if (k === 'ready') return set({ corner: 'round', ...SETS[v].choices, trade: SETS[v].trade, mode: 'page', view: 'home' });
+                if (/^\d$/.test(v)) {
+                    set({ [k]: +v, view: home(k) });
+                    return send({ go: [k, +v] });
+                }
+                set({ [k]: v === 'yes' ? true : v === 'no' ? false : v, ...(/yes|no/.test(v) && { view: 'home' }) });
+                if (k === 'motion') send({ replay: 1 });
+            });
+            $('#play').onclick = () => send({ replay: 1 });
+            $('#tune').onclick = () => document.body.classList.add('tune');
+            $('#done').onclick = () => document.body.classList.remove('tune');
+            addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') document.body.classList.remove('tune');
+            });
+            $('#copy').onclick = async (e) => {
+                const en = (k) => T[k].v[S[k]][0],
+                    text =
+                        `Business: ${en('trade')} · Look: ${en('look')} · Corners: ${en('corner')} · Colour: ${en('tone')} · Font: ${en('font')} · Animation: ${en('motion')}\n` +
+                        PARTS.map(([k, n, name]) => `${name}: ${n ? S[k] : S[k] ? 'show' : 'hide'}`).join(' · '),
+                    b = e.currentTarget;
+                let ok = true;
+                try {
+                    await navigator.clipboard.writeText(text);
+                } catch {
+                    const a = document.createElement('textarea');
+                    a.value = text;
+                    document.body.append(a);
+                    a.select();
+                    ok = document.execCommand('copy');
+                    a.remove();
+                }
+                b.textContent = ok ? say('Copied. Paste it in the chat', 'បានចម្លង។ បិទភ្ជាប់ក្នុង chat') : say('Could not copy', 'ចម្លងមិនបាន');
+                setTimeout(draw, 2200);
+            };
+            addEventListener('message', ({ data: d }) => {
+                if (!d?.story) return;
+                if (d.ready) send({ state: S });
+                if (d.view && T.view.v[d.view]) set({ view: d.view, item: d.item || S.item });
+                if (d.pick) set({ [d.pick]: d.n || !S[d.pick] });
+            });
+            addEventListener('resize', fit);
+            try {
+                const old = JSON.parse(localStorage.getItem('story-styles'));
+                if (old) for (const k in S) if (typeof old[k] === typeof S[k] && (!T[k] || T[k].v[old[k]])) S[k] = old[k];
+                S.view = 'home';
+            } catch {}
+            draw();
+            fit();
+            frame.srcdoc = JSON.parse($('#stage').textContent)
+                .replace('/*FONTS*/', () => $('#fonts').textContent)
+                .replace('/*IMG*/', () => $('#img').textContent);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,138 @@
+{
+  "tradeName": ["Restaurant", "ភោជនីយដ្ឋាន"],
+  "business": {
+    "name": { "en": "Tonle Table", "km": "តុទន្លេ" },
+    "type": "Restaurant",
+    "phone": "012 000 000",
+    "telegram": "",
+    "facebook": "",
+    "map": "",
+    "privacy": "",
+    "book": "contact",
+    "formAction": "",
+    "logo": "",
+    "address": { "en": "12 River Road, Phnom Penh", "km": "ផ្ទះលេខ ១២ ផ្លូវមាត់ទន្លេ ភ្នំពេញ" },
+    "timezone": "Asia/Phnom_Penh",
+    "description": { "en": "Khmer home cooking by the river in Phnom Penh.", "km": "ម្ហូបខ្មែរបែបផ្ទះ ក្បែរទន្លេ ក្នុងរាជធានីភ្នំពេញ។" }
+  },
+  "hours": [
+    { "label": { "en": "Mon to Fri,", "km": "ចន្ទ ដល់ សុក្រ" }, "days": [0, 1, 2, 3, 4], "open": "10:00", "close": "21:00" },
+    { "label": { "en": "Sat and Sun,", "km": "សៅរ៍ អាទិត្យ" }, "days": [5, 6], "open": "8:00", "close": "22:00" }
+  ],
+  "money": { "symbol": "$", "rate": 4100, "second": "៛" },
+  "kinds": [
+    {
+      "name": { "en": "Rice and noodles", "km": "បាយ និងមី" },
+      "ready": { "en": "About twenty minutes", "km": "ប្រហែល ២០ នាទី" },
+      "choices": [
+        { "name": { "en": "Size", "km": "ទំហំ" }, "values": [{ "name": { "en": "Regular", "km": "ធម្មតា" } }, { "name": { "en": "Large", "km": "ធំ" }, "add": 1.5 }] },
+        { "name": { "en": "Chilli", "km": "ម្ទេស" }, "values": [{ "name": { "en": "None", "km": "មិនហឹរ" } }, { "name": { "en": "A little", "km": "ហឹរតិច" } }, { "name": { "en": "Hot", "km": "ហឹរ" } }] }
+      ]
+    },
+    {
+      "name": { "en": "Curry and soup", "km": "ការី និងសម្ល" },
+      "ready": { "en": "About twenty minutes", "km": "ប្រហែល ២០ នាទី" },
+      "choices": [
+        { "name": { "en": "Size", "km": "ទំហំ" }, "values": [{ "name": { "en": "Regular", "km": "ធម្មតា" } }, { "name": { "en": "Large", "km": "ធំ" }, "add": 1.5 }] },
+        { "name": { "en": "Chilli", "km": "ម្ទេស" }, "values": [{ "name": { "en": "None", "km": "មិនហឹរ" } }, { "name": { "en": "A little", "km": "ហឹរតិច" } }, { "name": { "en": "Hot", "km": "ហឹរ" } }] }
+      ]
+    },
+    {
+      "name": { "en": "Drinks", "km": "ភេសជ្ជៈ" },
+      "ready": { "en": "About five minutes", "km": "ប្រហែល ៥ នាទី" },
+      "choices": [
+        { "name": { "en": "Size", "km": "ទំហំ" }, "values": [{ "name": { "en": "Regular", "km": "ធម្មតា" } }, { "name": { "en": "Large", "km": "ធំ" }, "add": 0.5 }] },
+        { "name": { "en": "Sweetness", "km": "កម្រិតផ្អែម" }, "values": [{ "name": { "en": "Less", "km": "តិច" } }, { "name": { "en": "Normal", "km": "ធម្មតា" } }] }
+      ]
+    }
+  ],
+  "products": [
+    { "id": "d2", "name": { "en": "Fish amok", "km": "អាម៉ុកត្រី" }, "price": 7, "kind": 1, "photo": "sample/restaurant/d2.webp",
+      "about": { "en": "River fish steamed in coconut and lemongrass, served in a banana leaf.", "km": "ត្រីទន្លេចំហុយជាមួយខ្ទិះដូង និងស្លឹកគ្រៃ ដាក់ក្នុងស្លឹកចេក។" },
+      "made": { "en": "Fish, coconut milk, lemongrass, turmeric, egg.", "km": "ត្រី ខ្ទិះដូង ស្លឹកគ្រៃ រមៀត ពងមាន់។" } },
+    { "id": "d1", "name": { "en": "Beef lok lak", "km": "ឡុកឡាក់សាច់គោ" }, "price": 6.5, "kind": 0, "photo": "sample/restaurant/d1.webp",
+      "about": { "en": "Quick-fried beef on fresh leaves, with rice and a pepper and lime dip.", "km": "សាច់គោឆាលើបន្លែស្រស់ ជាមួយបាយ និងទឹកជ្រលក់ម្រេចក្រូចឆ្មារ។" },
+      "made": { "en": "Beef, pepper, lime, onion, tomato, rice.", "km": "សាច់គោ ម្រេច ក្រូចឆ្មារ ខ្ទឹមបារាំង ប៉េងប៉ោះ បាយ។" } },
+    { "id": "d3", "name": { "en": "Pork and rice", "km": "បាយសាច់ជ្រូក" }, "price": 3.5, "kind": 0, "photo": "sample/restaurant/d3.webp",
+      "about": { "en": "Grilled pork over broken rice, with pickles and a clear soup.", "km": "សាច់ជ្រូកអាំងលើបាយ ជាមួយជ្រក់ និងស៊ុប។" },
+      "made": { "en": "Pork, garlic, coconut, rice, pickled carrot.", "km": "សាច់ជ្រូក ខ្ទឹមស ដូង បាយ ជ្រក់ការ៉ុត។" } },
+    { "id": "d4", "name": { "en": "Chicken curry", "km": "ការីសាច់មាន់" }, "price": 6, "kind": 1, "photo": "sample/restaurant/d4.webp",
+      "about": { "en": "A mild red curry with potato, for bread or rice.", "km": "ការីក្រហមមិនហឹរ ជាមួយដំឡូងបារាំង ញ៉ាំជាមួយនំប៉័ង ឬបាយ។" },
+      "made": { "en": "Chicken, coconut milk, potato, curry paste.", "km": "សាច់មាន់ ខ្ទិះដូង ដំឡូងបារាំង គ្រឿងការី។" } },
+    { "id": "d5", "name": { "en": "Samlor korko", "km": "សម្លកកូរ" }, "price": 4.5, "kind": 1, "photo": "sample/restaurant/d5.webp",
+      "about": { "en": "A thick soup of green vegetables and toasted rice.", "km": "សម្លខាប់ដែលមានបន្លែចម្រុះ និងអង្ករលីង។" },
+      "made": { "en": "Pumpkin, green papaya, fish, toasted rice.", "km": "ល្ពៅ ល្ហុងខ្ចី ត្រី អង្ករលីង។" } },
+    { "id": "d6", "name": { "en": "Sour fish soup", "km": "សម្លម្ជូរត្រី" }, "price": 5.5, "kind": 1, "photo": "sample/restaurant/d6.webp",
+      "about": { "en": "Bright and sour, with herbs added at the table.", "km": "រសជាតិជូរស្រស់ ដាក់ជីរពេលលើកមកតុ។" },
+      "made": { "en": "Fish, tamarind, tomato, herbs.", "km": "ត្រី អំពិល ប៉េងប៉ោះ ជី។" } },
+    { "id": "d7", "name": { "en": "Noodle soup", "km": "គុយទាវ" }, "price": 4, "kind": 0, "photo": "sample/restaurant/d7.webp",
+      "about": { "en": "Rice noodles in a clear broth, the way to start a day.", "km": "គុយទាវទឹកស៊ុបថ្លា សម្រាប់ចាប់ផ្ដើមថ្ងៃថ្មី។" },
+      "made": { "en": "Rice noodles, pork broth, garlic, herbs.", "km": "គុយទាវ ស៊ុបឆ្អឹងជ្រូក ខ្ទឹមស ជី។" } },
+    { "id": "d8", "name": { "en": "Fried short noodles", "km": "លតឆា" }, "price": 3.5, "kind": 0, "photo": "sample/restaurant/d8.webp",
+      "about": { "en": "Short noodles fried hot and fast, with an egg on top.", "km": "លតឆាភ្លើងខ្លាំង ដាក់ពងមាន់ពីលើ។" },
+      "made": { "en": "Rice noodles, egg, bean sprouts, chives.", "km": "លត ពងមាន់ សណ្ដែកបណ្ដុះ គូឆាយ។" } },
+    { "id": "d9", "name": { "en": "Num banh chok", "km": "នំបញ្ចុក" }, "price": 3.5, "kind": 0, "photo": "sample/restaurant/d9.webp",
+      "about": { "en": "Cool rice noodles under a green fish curry.", "km": "នំបញ្ចុកជាមួយទឹកសម្លខ្មែរពណ៌បៃតង។" },
+      "made": { "en": "Rice noodles, fish, lemongrass, fresh leaves.", "km": "នំបញ្ចុក ត្រី ស្លឹកគ្រៃ បន្លែស្រស់។" } },
+    { "id": "d10", "name": { "en": "Iced coffee", "km": "កាហ្វេទឹកកក" }, "price": 1.5, "kind": 2, "photo": "sample/restaurant/d10.webp",
+      "about": { "en": "Strong coffee, sweet milk and plenty of ice.", "km": "កាហ្វេខាប់ ទឹកដោះគោខាប់ និងទឹកកកច្រើន។" },
+      "made": { "en": "Coffee, condensed milk, ice.", "km": "កាហ្វេ ទឹកដោះគោខាប់ ទឹកកក។" } },
+    { "id": "d11", "name": { "en": "Fresh coconut", "km": "ដូងក្រអូប" }, "price": 2, "kind": 2, "photo": "sample/restaurant/d11.webp",
+      "about": { "en": "Cold, and opened when you order it.", "km": "ត្រជាក់ ហើយចិតពេលអ្នកកុម្ម៉ង់។" },
+      "made": { "en": "One young coconut.", "km": "ដូងខ្ចីមួយផ្លែ។" } },
+    { "id": "d12", "name": { "en": "Lime juice", "km": "ទឹកក្រូចឆ្មារ" }, "price": 1.5, "kind": 2, "photo": "sample/restaurant/d12.webp",
+      "about": { "en": "Squeezed by hand, as sweet as you like it.", "km": "ច្របាច់ដោយដៃ ផ្អែមតាមចិត្ត។" },
+      "made": { "en": "Lime, sugar, water, ice.", "km": "ក្រូចឆ្មារ ស្ករ ទឹក ទឹកកក។" } }
+  ],
+  "homeMenu": ["d1", "d2", "d3", "d4", "d7", "d9", "d10", "d11"],
+  "bill": [["d1", 1], ["d2", 1], ["d10", 2]],
+  "gallery": [
+    { "photo": "sample/restaurant/d2.webp", "alt": { "en": "Fish amok", "km": "អាម៉ុកត្រី" } },
+    { "photo": "sample/restaurant/d11.webp", "alt": { "en": "Fresh coconut", "km": "ដូងក្រអូប" } },
+    { "photo": "sample/restaurant/d3.webp", "alt": { "en": "Pork and rice", "km": "បាយសាច់ជ្រូក" } },
+    { "photo": "sample/restaurant/d8.webp", "alt": { "en": "Fried short noodles", "km": "លតឆា" } },
+    { "photo": "sample/restaurant/d10.webp", "alt": { "en": "Iced coffee", "km": "កាហ្វេទឹកកក" } },
+    { "photo": "sample/restaurant/d9.webp", "alt": { "en": "Num banh chok", "km": "នំបញ្ចុក" } },
+    { "photo": "sample/restaurant/d1.webp", "alt": { "en": "Beef lok lak", "km": "ឡុកឡាក់សាច់គោ" } },
+    { "photo": "sample/restaurant/d5.webp", "alt": { "en": "Samlor korko", "km": "សម្លកកូរ" } }
+  ],
+  "years": [
+    { "year": "2016", "title": { "en": "One cart by the river", "km": "រទេះមួយក្បែរទន្លេ" }, "text": { "en": "We sold noodle soup from five in the morning.", "km": "យើងលក់គុយទាវពីម៉ោង ៥ ព្រឹក។" }, "photo": "sample/restaurant/d7.webp" },
+    { "year": "2019", "title": { "en": "A room with six tables", "km": "បន្ទប់មួយ មាន ៦ តុ" }, "text": { "en": "Rain could not close us any more.", "km": "ភ្លៀងលែងធ្វើឱ្យយើងបិទទៀតហើយ។" }, "photo": "sample/restaurant/room.webp" },
+    { "year": "2022", "title": { "en": "The whole family joins", "km": "គ្រួសារទាំងមូលចូលរួម" }, "text": { "en": "Our mother’s curry went on the menu.", "km": "ការីរបស់ម្ដាយយើងមានក្នុងម៉ឺនុយ។" }, "photo": "sample/restaurant/d4.webp" },
+    { "year": "2026", "title": { "en": "Forty-eight seats", "km": "៤៨ កន្លែងអង្គុយ" }, "text": { "en": "The river, the soup and the family are still here.", "km": "ទន្លេ គុយទាវ និងគ្រួសារ នៅតែដដែល។" }, "photo": "sample/restaurant/d9.webp" }
+  ],
+  "people": [
+    { "name": { "en": "Sokha", "km": "សុខា" }, "role": { "en": "Head cook", "km": "មេចុងភៅ" }, "color": "brand" },
+    { "name": { "en": "Dara", "km": "ដារ៉ា" }, "role": { "en": "Welcomes you", "km": "ទទួលភ្ញៀវ" }, "color": "blue" },
+    { "name": { "en": "Maly", "km": "ម៉ាលី" }, "role": { "en": "Coffee and drinks", "km": "កាហ្វេ ភេសជ្ជៈ" }, "color": "violet" },
+    { "name": { "en": "Vuthy", "km": "វុទ្ធី" }, "role": { "en": "Grill", "km": "ចុងភៅអាំង" }, "color": "free" }
+  ],
+  "photos": {
+    "place": "sample/restaurant/room.webp",
+    "calm": "sample/restaurant/d9.webp",
+    "word1": "sample/restaurant/d2.webp",
+    "word2": "sample/restaurant/d11.webp",
+    "around1": "sample/restaurant/d1.webp",
+    "around2": "sample/restaurant/d9.webp",
+    "around3": "sample/restaurant/d11.webp",
+    "around4": "sample/restaurant/d3.webp",
+    "around5": "sample/restaurant/d10.webp",
+    "around6": "sample/restaurant/d7.webp",
+    "screen1": "sample/restaurant/s1.webp",
+    "screen2": "sample/restaurant/s2.webp",
+    "screen3": "sample/restaurant/s3.webp",
+    "screen4": "sample/restaurant/s4.webp",
+    "handset": "sample/restaurant/phone.webp",
+    "step1": "sample/restaurant/room.webp",
+    "step2": "sample/restaurant/d9.webp",
+    "step3": "sample/restaurant/d3.webp",
+    "step4": "sample/restaurant/d10.webp",
+    "why1": "sample/restaurant/d3.webp",
+    "why2": "sample/restaurant/d2.webp",
+    "why3": "sample/restaurant/d10.webp",
+    "why4": "sample/restaurant/room.webp",
+    "about1": "sample/restaurant/room.webp",
+    "about2": "sample/restaurant/d7.webp"
+  }
+}

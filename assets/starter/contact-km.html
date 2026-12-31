@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="km">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sample POS · ទាក់ទងយើង</title>
+    <meta name="description" content="ទុកឈ្មោះ និងលេខទូរស័ព្ទ។ យើងនឹងទូរស័ព្ទ ឬផ្ញើសារទៅអ្នកវិញ។">
+    <meta name="theme-color" content="#1C1B19">
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C2410C'/%3E%3C/svg%3E">
+        <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script>
+        // Set before first paint so capable browsers can show the 3D room's loading state immediately.
+        document.documentElement.classList.add('menu'); // on a phone the links fold behind a button
+        try {
+            const drawing = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
+            if (drawing && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('will-3d');
+            drawing?.getExtension('WEBGL_lose_context')?.loseContext();
+        } catch {}
+    </script>
+    <script defer src="js/site.js" onerror="document.documentElement.classList.remove('will-3d', 'menu')"></script>
+</head>
+<body>
+<noscript><style>.bar.clear { background: #1c1b19; }</style></noscript>
+<header class="bar clear" data-bar>
+    <div class="top wrap">
+        <a class="brand" href="index-km.html" aria-label="Sample POS"><span>S</span>
+<b>Sample POS</b>
+</a>
+                <button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="ម៉ឺនុយ"><i></i></button>
+        <nav id="menu" aria-label="Sample POS">
+            <i class="mark" aria-hidden="true"></i>
+                <a href="index-km.html#demo">សាកមើល</a>
+                <a href="index-km.html#how">របៀបដំណើរការ</a>
+                <a href="index-km.html#features">មុខងារ</a>
+                <a href="about-km.html">អំពីយើង</a>
+                <a class="go" href="contact-km.html"  aria-current="page">ទាក់ទងយើង</a>
+                </nav>
+        <div class="langs" role="group" aria-label="ភាសា">
+            <button type="button" lang="km" data-set-lang="km" aria-pressed="true">ខ្មែរ</button>
+            <button type="button" lang="en" data-set-lang="en" aria-pressed="false">English</button>
+        </div>
+    </div>
+</header>
+<main id="main">
+<section class="talk" data-scroll>
+    <img src="img/hero.webp" srcset="img/hero-small.webp 960w, img/hero.webp 1920w" sizes="100vw" width="1920" height="1273" alt="" fetchpriority="high">
+    <div class="wrap">
+        <div class="pitch">
+            <h1>ប្រាប់យើងអំពីហាងរបស់អ្នក</h1>
+            <p>ទុកឈ្មោះ និងលេខទូរស័ព្ទ។ យើងនឹងទូរស័ព្ទ ឬផ្ញើសារទៅអ្នកវិញ។</p>
+                <dl class="ways">
+                <div><dt>ទូរស័ព្ទ</dt><dd><a href="tel:+85500000000">+855 00 000 000</a></dd></div>
+                <div><dt>Telegram</dt><dd><a href="#">@example</a></dd></div>
+                <div><dt>អ៊ីមែល</dt><dd><a href="mailto:hello@example.com">hello@example.com</a></dd></div>
+                <div><dt>អាសយដ្ឋាន</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Phnom%20Penh"  target="_blank" rel="noopener">Phnom Penh</a></dd></div>
+                </dl>
+                </div>
+        <div class="tray" id="slip"><div class="slip">
+            <header><b>Sample POS</b><span>30/12/2026 21:42</span></header>
+                <!-- Point this at your own endpoint; validate and rate-limit there. --><form method="post" action=""  data-slip>
+                <label for="name">ឈ្មោះរបស់អ្នក</label>
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="80" value="" required>
+                <label for="reach">លេខទូរស័ព្ទ ឬ Telegram</label>
+                <input id="reach" name="reach" type="text" autocomplete="tel" maxlength="80" value="" required>
+                <label for="restaurant">ឈ្មោះហាង <small>មិនដាក់ក៏បាន</small></label>
+                <input id="restaurant" name="restaurant" type="text" autocomplete="organization" maxlength="80" value="" >
+                <label for="message">តើអ្នកចង់សួរអ្វី?</label>
+                <textarea id="message" name="message" rows="4" maxlength="1000" required></textarea>
+                <p class="hidden" aria-hidden="true"><label>Website <input name="company_site" tabindex="-1" autocomplete="off"></label></p>
+                <button class="button">ផ្ញើសារ</button>
+                </form>
+                </div></div>
+    </div>
+</section>
+<section class="next wrap">
+    <h2>បន្ទាប់ពីនេះ</h2>
+    <ol><li><h3>យើងនិយាយគ្នា</h3><p>អំពីតុ មុខម្ហូប និងរបៀបដែលហាងអ្នកធ្វើការសព្វថ្ងៃ។</p></li><li><h3>យើងផ្ញើតំណផ្ទាល់ខ្លួន</h3><p>មានឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់ ដែលអ្នកប្តូរដោយខ្លួនឯង។</p></li><li><h3>អ្នកបើកវេនដំបូង</h3><p>បញ្ចូលមុខម្ហូប និងតុ ឱ្យ PIN ដល់បុគ្គលិកម្នាក់ៗ រួចចាប់ផ្តើម។</p></li></ol>
+</section>
+</main>
+<footer class="foot">
+    <div class="wrap">
+        <p class="brand"><span>S</span>
+<b>Sample POS</b>
+</p>
+        <p>ប្រព័ន្ធលក់សម្រាប់ភោជនីយដ្ឋាន</p>
+        <nav aria-label="ប្រព័ន្ធលក់សម្រាប់ភោជនីយដ្ឋាន">
+            <a href="index-km.html">ទំព័រដើម</a>
+            <a href="about-km.html">អំពីយើង</a>
+            <a href="contact-km.html">ទាក់ទងយើង</a>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

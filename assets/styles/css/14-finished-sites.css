@@ -1,0 +1,71 @@
+/* ---------- Finished sites ---------- */
+.trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    min-height: 0;
+    height: 1px;
+}
+.fail {
+    margin: 0;
+    font-weight: 600;
+}
+.fail:empty {
+    display: none;
+}
+.logo img {
+    width: auto;
+    height: 38px;
+    object-fit: contain;
+}
+.now[hidden] {
+    display: none;
+}
+.also span {
+    display: inline;
+}
+.nav nav a.lang {
+    opacity: 0.85;
+}
+.nav .quick {
+    display: none;
+    flex: none;
+    align-items: center;
+    min-height: 44px;
+    margin-left: auto;
+    padding-inline: 8px;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.n3 .quick {
+    margin-right: 8px;
+    padding-inline: 14px;
+    border-radius: var(--pill);
+}
+@container (max-width: 940px) {
+    .nav .quick {
+        display: inline-flex;
+    }
+    /* The logo in the middle gives way to the link beside it. */
+    .n5 .row {
+        grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+    }
+}
+/* On a phone the bar at the bottom already has the buttons. */
+@container (max-width: 480px) {
+    .nav .quick + .b,
+    .n3 .quick {
+        display: none;
+    }
+}
+.full a.lang {
+    margin-top: 12px;
+    font: 600 20px/1.8 var(--body);
+}
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
