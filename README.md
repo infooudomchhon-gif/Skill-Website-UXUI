@@ -63,10 +63,10 @@ node scripts/build-preview.mjs    # makes assets/preview.html again
 
 ## Licences and credits
 
-This skill is under the MIT licence, see `LICENSE`. These parts come from others and keep their own licence:
+This skill is under the MIT licence, see `LICENSE`. Parts made by others keep their own licence:
 
 - Fonts: SIL Open Font License, with a licence file in each font folder.
-- Drawings (`draw:…`): made for this skill.
+- Drawings (`draw:…`): made for this skill, MIT like the rest.
 - three.js and the animated icons: MIT, licences in `assets/starter/vendor/`.
 - Restaurant and food background photos: CC0, rawpixel.com 5963866 and 448070.
 - Café, hotel and clinic photos: CC0, every source is listed in `assets/styles/sample/SOURCES.md`.
